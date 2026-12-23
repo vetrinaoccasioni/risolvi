@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Risolvi Algebra e Geometria di Bisesi Gianluca</title>
+<meta name="description" content="Palestra mentale e laboratorio di matematica per ragazzi ad alto potenziale cognitivo: motore simbolico passo-passo per algebra e geometria, sfide e salto di livello, trova l'errore, dimostrazioni guidate, grafici interattivi. Dalle elementari alle superiori. Dati solo sul dispositivo, zero pubblicità.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="App Risolvi Algebra e Geometria di Bisesi Gianluca">
+<meta property="og:title" content="App Risolvi Algebra e Geometria di Bisesi Gianluca">
+<meta property="og:description" content="Non solo risposte: svolgimenti passo-passo spiegati, metodi multipli, sfide olimpiche e laboratorio per inventare problemi. La palestra mentale per menti curiose.">
+<meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Risolvi Algebra e Geometria di Bisesi Gianluca">
+<meta name="twitter:description" content="Algebra e geometria passo-passo, con il perché di ogni passaggio. Per ragazzi plusdotati, dalle elementari alle superiori.">
+<meta name="twitter:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#eef2f7;color:#16324f}
+header{background:linear-gradient(135deg,#0d2342,#1f4e79);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header .gym{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#ffd97a;font-weight:700}
+header h1{margin:2px 0 0;font-size:1.18rem;line-height:1.25}
+header .sub{font-size:.82rem;opacity:.85;margin-top:2px}
+main{max-width:1180px;margin:0 auto;padding:14px 12px 60px}
+.tester{background:#fff8e1;border:2px solid #e0a800;border-radius:14px;padding:14px 16px;margin:12px 0;text-align:center;box-shadow:0 1px 5px rgba(13,35,66,.08)}
+.tester .btn{background:#1f4e79;font-size:1rem;padding:12px 18px;border-radius:10px}
+.tester .strong{font-weight:800;margin:8px 0 2px;color:#0d2342}
+.tester .small{font-size:.82rem;color:#5d7186;margin:2px 0 0}
+.avviso{background:#fdf6e0;border:1.5px solid #e0a800;border-radius:12px;padding:11px 14px;margin:12px 0;font-size:.88rem;color:#5c4303}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0}
+nav button{border:1px solid #b9c9da;background:#fff;color:#1f4e79;border-radius:999px;padding:7px 13px;font-size:.88rem;cursor:pointer;font-weight:600}
+nav button.on{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 5px rgba(13,35,66,.08)}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:#0d2342}
+.card h3{margin:14px 0 6px;font-size:.95rem;color:#1f4e79}
+label{display:block;font-size:.82rem;font-weight:600;color:#39506b;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #b9c9da;border-radius:9px;font-size:.95rem;background:#fff;color:#16324f;font-family:inherit}
+textarea{resize:vertical}
+input.expr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem}
+.btn{display:inline-block;background:#1f4e79;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-size:.92rem;cursor:pointer;font-weight:600;margin:4px 4px 4px 0;text-decoration:none}
+.btn.gold{background:#c98a12}.btn.red{background:#b03a2e}.btn.grey{background:#5d7186}.btn.teal{background:#0e7a6d}.btn.small{padding:6px 11px;font-size:.83rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border-bottom:1px solid #e2e9f1;padding:7px 6px;text-align:left;vertical-align:top}
+th{color:#39506b;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700}
+.pill.ok{background:#e2f4e5;color:#1e7a34}.pill.warn{background:#fdf0d5;color:#96660a}.pill.bad{background:#fbe3e0;color:#b03a2e}.pill.info{background:#e3ecf7;color:#1f4e79}.pill.gold{background:#fdf6e0;color:#96660a}
+.mut{color:#5d7186;font-size:.85rem}
+.hidden{display:none!important}
+.sect{display:none}.sect.on{display:block}
+.steps{counter-reset:passo;margin:10px 0}
+.step{display:flex;gap:10px;padding:9px 10px;border-bottom:1px dashed #dbe4ee;align-items:flex-start}
+.step .n{flex:0 0 26px;height:26px;border-radius:50%;background:#1f4e79;color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.step .math{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;color:#0d2342}
+.step .why{display:block;font-family:inherit;font-size:.82rem;color:#96660a;margin-top:2px}
+.risultato{background:#e2f4e5;border:1.5px solid #1e7a34;border-radius:11px;padding:11px 14px;margin:10px 0;font-size:1.02rem}
+.errore{background:#fbe3e0;border:1.5px solid #b03a2e;border-radius:11px;padding:11px 14px;margin:10px 0}
+.kbd{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.kbd button{border:1px solid #b9c9da;background:#f4f8fc;border-radius:8px;padding:7px 0;width:44px;font-size:1rem;cursor:pointer;font-family:ui-monospace,Menlo,monospace;color:#0d2342}
+.kbd button:active{background:#dcebfb}
+.livello{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.livello button{border:1.5px solid #b9c9da;background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;color:#39506b}
+.livello button.on{background:#e0a800;border-color:#e0a800;color:#0d2342}
+canvas.graf{width:100%;height:380px;background:#fff;border:1px solid #b9c9da;border-radius:11px;touch-action:none}
+input[type=range]{padding:0}
+.errstep{cursor:pointer;border-radius:8px}
+.errstep:hover{background:#fdf0d5}
+.errstep.scelto{background:#fbe3e0;outline:2px solid #b03a2e}
+.errstep.giusto{background:#e2f4e5;outline:2px solid #1e7a34}
+.quizopt{display:block;width:100%;text-align:left;margin:5px 0}
+footer{max-width:1180px;margin:0 auto;padding:0 12px 30px;color:#5d7186;font-size:.82rem}
+#stampa{display:none}
+@media print{
+  body>*{display:none!important}
+  body>#stampa{display:block!important;color:#000;font-family:Georgia,serif;padding:10px}
+  #stampa h1{font-size:17pt;margin:0 0 4px}
+  #stampa h2{font-size:13pt;margin:14px 0 6px;color:#000}
+  #stampa .math{font-family:ui-monospace,Menlo,monospace}
+  #stampa .step{border-bottom:1px solid #bbb;padding:6px 0}
+  #stampa .why{color:#444;font-size:10pt}
+  #stampa .ris{border:2px solid #000;padding:8px;margin-top:10px;font-weight:bold}
+}
+</style>
+<script>window.goatcounter={path:function(p){return '/risolvi'+p}}</script>
+<script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="gym">Palestra mentale · Laboratorio di matematica</div>
+  <h1>🧮 App Risolvi Algebra e Geometria di Bisesi Gianluca</h1>
+  <div class="sub">Non ti diamo solo la risposta: ti mostriamo il perché di ogni passaggio. Per menti curiose, dalle elementari alle superiori.</div>
+</header>
+
+<main>
+  <div class="tester">
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfJTS2Oi8ita6qamXRVQevJ0YNheMk2NVEzEkaOAszwXXUfFA/viewform" target="_blank" rel="noopener">🧪 Diventa tester — provala gratis in anteprima</a>
+    <p class="strong">Per te l'app sarà gratuita per sempre, in maniera illimitata.</p>
+    <p class="small">Lascia la tua email Gmail: ti invitiamo alla prova ufficiale su Google Play.</p>
+  </div>
+
+  <div class="avviso">ℹ️ <b>Onestà prima di tutto:</b> questa app ha un <b>motore simbolico integrato</b> che risolve passo-passo il perimetro scolastico (polinomi, equazioni e disequazioni di 1° e 2° grado, sistemi, geometria, e alle superiori limiti, derivate, integrali e matrici). <b>Non è un CAS professionale completo</b> come WolframAlpha: dove il motore simbolico non arriva, te lo dice chiaramente e ti offre la valutazione numerica e il grafico. Nessuna pubblicità, nessun tracciamento: i dati restano solo su questo dispositivo. L'inserimento avviene con la <b>tastiera matematica</b> qui sotto (la scansione foto e la scrittura a mano richiederebbero servizi online: qui tutto funziona anche offline).</div>
+
+  <div class="card">
+    <h2>🎚️ La tua fascia — interfaccia «camaleonte»</h2>
+    <p class="mut">Scegli la fascia: cambiano linguaggio, strumenti visivi e argomenti. Alle elementari e medie trovi la <b>bilancia</b> per le equazioni e i <b>blocchi algebrici</b>; alle superiori si sbloccano analisi e matrici.</p>
+    <div class="livello" id="fasciaBtns">
+      <button data-f="elementari">🎒 Elementari</button>
+      <button data-f="medie" class="on">📐 Medie</button>
+      <button data-f="superiori">🎓 Superiori</button>
+    </div>
+    <div id="fasciaInfo" class="mut"></div>
+  </div>
+
+  <nav id="tabs">
+    <button data-v="lab" class="on">🧮 Laboratorio</button>
+    <button data-v="grafici">📈 Grafici</button>
+    <button data-v="geo">📐 Geometria</button>
+    <button data-v="sfida">🏆 Sfida</button>
+    <button data-v="errore">🔍 Trova l'errore</button>
+    <button data-v="dim">📜 Dimostrazioni</button>
+    <button data-v="crea">💡 Crea problemi</button>
+    <button data-v="prog">⭐ Progressi</button>
+  </nav>
+
+  <!-- LABORATORIO -->
+  <section id="v-lab" class="sect on">
+    <div class="card">
+      <h2>⌨️ Tastiera matematica</h2>
+      <div class="kbd" id="kbd"></div>
+      <p class="mut">Tocca un simbolo per inserirlo nell'ultimo campo toccato. Sintassi: <span class="math">x^2</span> potenza · <span class="math">sqrt(…)</span> o √ radice · <span class="math">3/4</span> frazione · <span class="math">pi</span> = π · funzioni: sin, cos, tan, log, ln.</p>
+    </div>
+
+    <div class="card">
+      <h2>🧮 Risolutore passo-passo</h2>
+      <label>Tipo di problema</label>
+      <select id="tipoProblema">
+        <option value="espressione">Valuta / semplifica un'espressione in x</option>
+        <option value="scomponi">Scomponi un polinomio in fattori</option>
+        <option value="eq1">Equazione di 1° grado</option>
+        <option value="eq2">Equazione di 2° grado (3 metodi!)</option>
+        <option value="sistema">Sistema lineare 2×2</option>
+        <option value="diseq">Disequazione di 1° o 2° grado</option>
+        <option value="derivata" data-sup="1">Derivata simbolica</option>
+        <option value="integrale" data-sup="1">Integrale indefinito (polinomi)</option>
+        <option value="limite" data-sup="1">Limite</option>
+        <option value="matrice" data-sup="1">Matrici e sistemi 2×2 / 3×3</option>
+      </select>
+      <div id="campiLab"></div>
+      <div style="margin-top:8px">
+        <button class="btn" id="btnRisolvi">▶ Risolvi passo-passo</button>
+        <button class="btn gold" id="btnAiutoLab">🤔 Aiuto socratico</button>
+      </div>
+      <div id="aiutoLab"></div>
+      <div id="outLab"></div>
+    </div>
+
+    <div class="card fascia-el fascia-med">
+      <h2>⚖️ La bilancia delle equazioni (1° grado)</h2>
+      <p class="mut">Un'equazione è una bilancia in equilibrio: quello che fai a un piatto, devi farlo anche all'altro. Inserisci un'equazione semplice (es. <span class="math">2x+3=11</span>) e guardala.</p>
+      <input class="expr" id="eqBilancia" value="2x+3=11">
+      <button class="btn small" id="btnBilancia" style="margin-top:6px">⚖️ Mostra sulla bilancia</button>
+      <div id="outBilancia" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card fascia-el fascia-med">
+      <h2>🧱 Blocchi algebrici: i prodotti notevoli si vedono</h2>
+      <p class="mut">(a+b)² non è a²+b²! È un quadrato di lato a+b: contiene a², b² e <b>due</b> rettangoli a·b. Muovi gli slider.</p>
+      <div class="grid">
+        <div><label>a = <b id="blAVal">3</b></label><input type="range" id="blA" min="1" max="8" step="0.5" value="3"></div>
+        <div><label>b = <b id="blBVal">2</b></label><input type="range" id="blB" min="1" max="8" step="0.5" value="2"></div>
+      </div>
+      <div id="outBlocchi"></div>
+    </div>
+  </section>
+
+  <!-- GRAFICI -->
+  <section id="v-grafici" class="sect">
+    <div class="card">
+      <h2>📈 Piano cartesiano interattivo</h2>
+      <label>Funzione y =</label>
+      <input class="expr" id="funGraf" value="x^2-3x+2">
+      <div style="margin-top:6px">
+        <button class="btn" id="btnGraf">📈 Disegna</button>
+        <button class="btn grey small" id="btnZoomOut">− Zoom</button>
+        <button class="btn grey small" id="btnZoomIn">+ Zoom</button>
+        <button class="btn grey small" id="btnCentro">⌖ Centra</button>
+      </div>
+      <canvas class="graf" id="cvGraf" width="900" height="380"></canvas>
+      <div id="infoGraf" class="mut"></div>
+      <p class="mut">Trascina sul grafico per spostarti. Per polinomi di 2° grado leggi sotto vertice e intersezioni con l'asse x.</p>
+    </div>
+    <div class="card">
+      <h2>🎛️ Laboratorio parametri: parabola e retta</h2>
+      <div class="grid">
+        <div>
+          <h3>Parabola y = a·x² + b·x + c</h3>
+          <label>a = <b id="paVal">1</b></label><input type="range" id="pa" min="-3" max="3" step="0.25" value="1">
+          <label>b = <b id="pbVal">0</b></label><input type="range" id="pb" min="-6" max="6" step="0.5" value="0">
+          <label>c = <b id="pcVal">0</b></label><input type="range" id="pc" min="-6" max="6" step="0.5" value="0">
+          <div id="infoPar" class="mut"></div>
+        </div>
+        <div>
+          <h3>Retta y = m·x + q</h3>
+          <label>m = <b id="rmVal">1</b></label><input type="range" id="rm" min="-4" max="4" step="0.25" value="1">
+          <label>q = <b id="rqVal">0</b></label><input type="range" id="rq" min="-6" max="6" step="0.5" value="0">
+          <div id="infoRet" class="mut"></div>
+        </div>
+      </div>
+      <canvas class="graf" id="cvPar" width="900" height="380"></canvas>
+    </div>
+  </section>
+
+  <!-- GEOMETRIA -->
+  <section id="v-geo" class="sect">
+    <div class="card">
+      <h2>📐 Risolutori di geometria guidati</h2>
+      <label>Figura / problema</label>
+      <select id="tipoGeo"></select>
+      <div id="campiGeo"></div>
+      <button class="btn" id="btnGeo" style="margin-top:8px">▶ Risolvi con figura e passaggi</button>
+      <div id="outGeo"></div>
+    </div>
+  </section>
+
+  <!-- SFIDA -->
+  <section id="v-sfida" class="sect">
+    <div class="card">
+      <h2>🏆 Modalità Sfida — salta i livelli che sai già</h2>
+      <p class="mut">I ragazzi brillanti si annoiano con gli esercizi ripetitivi: fai il <b>test di salto</b> (10 domande a difficoltà crescente) e sblocca subito i livelli che padroneggi. Poi allenati con esercizi generati al momento, stile Giochi di Archimede e Kangourou.</p>
+      <div id="livelliSfida"></div>
+      <div style="margin-top:6px">
+        <button class="btn gold" id="btnTestSalto">🚀 Test di salto di livello</button>
+        <button class="btn" id="btnEsercizio">🎲 Nuovo esercizio del livello scelto</button>
+      </div>
+      <div id="outSfida"></div>
+    </div>
+    <div class="card">
+      <h2>🌍 A cosa serve davvero? — connessioni col mondo</h2>
+      <div id="connessioni"></div>
+    </div>
+  </section>
+
+  <!-- TROVA L'ERRORE -->
+  <section id="v-errore" class="sect">
+    <div class="card">
+      <h2>🔍 Trova l'errore</h2>
+      <p class="mut">Questi svolgimenti sembrano giusti… ma in ciascuno si nasconde <b>un errore logico</b>. Tocca il passaggio che secondo te è sbagliato.</p>
+      <label>Svolgimento</label>
+      <select id="selErrore"></select>
+      <div id="outErrore"></div>
+    </div>
+  </section>
+
+  <!-- DIMOSTRAZIONI -->
+  <section id="v-dim" class="sect">
+    <div class="card">
+      <h2>📜 Dimostrazioni guidate</h2>
+      <p class="mut">Capire <i>perché</i> una regola funziona sempre vale più di cento esercizi. Completa i passaggi scegliendo il tassello giusto.</p>
+      <label>Dimostrazione</label>
+      <select id="selDim"></select>
+      <div id="outDim"></div>
+    </div>
+  </section>
+
+  <!-- CREA PROBLEMI -->
+  <section id="v-crea" class="sect">
+    <div class="card">
+      <h2>💡 Problem posing — inventa tu i problemi</h2>
+      <p class="mut">I matematici veri non risolvono solo problemi: li <b>inventano</b>. Crea il tuo esercizio, risolvilo col motore e gioca coi parametri per vedere come cambia la risposta.</p>
+      <label>Titolo del tuo problema</label>
+      <input id="crTitolo" placeholder="Es. La mia equazione impossibile">
+      <label>Testo (facoltativo)</label>
+      <textarea id="crTesto" rows="2" placeholder="Descrivi il problema con parole tue…"></textarea>
+      <label>Espressione / equazione (usa x; per le equazioni scrivi = )</label>
+      <input class="expr" id="crExpr" placeholder="Es. (x+2)^2-5">
+      <label>Parametro k = <b id="crKVal">2</b> (se usi k nell'espressione, lo slider lo cambia in tempo reale)</label>
+      <input type="range" id="crK" min="-6" max="6" step="1" value="2">
+      <div style="margin-top:6px">
+        <button class="btn" id="btnCrRisolvi">▶ Risolvi</button>
+        <button class="btn gold" id="btnCrSalva">💾 Salva nel mio archivio</button>
+      </div>
+      <div id="outCrea"></div>
+      <h3>🗂️ Il mio archivio</h3>
+      <div id="archivioList"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESSI -->
+  <section id="v-prog" class="sect">
+    <div class="card">
+      <h2>⭐ I tuoi progressi (solo su questo dispositivo)</h2>
+      <div id="outProg"></div>
+      <div style="margin-top:8px">
+        <button class="btn grey small" id="btnEsporta">⬇ Esporta dati (JSON)</button>
+        <button class="btn grey small" id="btnImporta">⬆ Importa dati</button>
+        <input type="file" id="fileImporta" accept="application/json" class="hidden">
+        <button class="btn red small" id="btnAzzera">🗑 Azzera tutto</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🔒 Privacy</h2>
+      <p class="mut">App pensata per minori: <b>zero pubblicità, zero pop-up, nessun account, nessun tracciamento personale</b>. Progressi e archivio vivono solo nella memoria di questo dispositivo (localStorage). L'unico conteggio esterno è quello anonimo delle aperture, uguale per tutte le app di Gianluca Bisesi.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>App Risolvi Algebra e Geometria di Bisesi Gianluca</b> — palestra mentale per ragazzi ad alto potenziale cognitivo. Funziona anche offline. I risultati vanno sempre riletti con spirito critico: anche i computer «sbagliano» se gli dai dati sbagliati… e scovare gli errori è proprio l'allenamento migliore. 🧠</p>
+</footer>
+
+<div id="stampa"></div>
+
+<script>
+'use strict';
+/* ================= UTILITÀ ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1}
+function lcm(a,b){return a/gcd(a,b)*b}
+function isInt(n){return Math.abs(n-Math.round(n))<1e-9}
+
+/* ================= FRAZIONI ESATTE ================= */
+class Frac{
+  constructor(n,d){ if(d===undefined)d=1; if(d===0)throw new Error('divisione per zero');
+    if(d<0){n=-n;d=-d} const g=gcd(n,d); this.n=n/g; this.d=d/g; }
+  static of(v){ if(v instanceof Frac)return v; if(typeof v==='number'){ if(isInt(v))return new Frac(Math.round(v),1);
+      const s=String(v); if(s.includes('.')){const dec=s.split('.')[1].length; const den=Math.pow(10,dec); return new Frac(Math.round(v*den),den).norm();} return new Frac(v,1);} return new Frac(parseInt(v,10),1); }
+  norm(){const g=gcd(this.n,this.d); this.n/=g; this.d/=g; if(this.d<0){this.n=-this.n;this.d=-this.d} return this}
+  add(o){o=Frac.of(o);return new Frac(this.n*o.d+o.n*this.d,this.d*o.d)}
+  sub(o){o=Frac.of(o);return new Frac(this.n*o.d-o.n*this.d,this.d*o.d)}
+  mul(o){o=Frac.of(o);return new Frac(this.n*o.n,this.d*o.d)}
+  div(o){o=Frac.of(o);if(o.n===0)throw new Error('divisione per zero');return new Frac(this.n*o.d,this.d*o.n)}
+  neg(){return new Frac(-this.n,this.d)}
+  abs(){return new Frac(Math.abs(this.n),this.d)}
+  isZero(){return this.n===0}
+  sign(){return Math.sign(this.n)}
+  eq(o){o=Frac.of(o);return this.n===o.n&&this.d===o.d}
+  val(){return this.n/this.d}
+  toString(){ if(this.d===1)return String(this.n); return this.n+'/'+this.d }
+  toMix(){ if(this.d===1)return String(this.n); const s=this.n<0?'−':''; const a=Math.abs(this.n); if(a>this.d){const w=Math.floor(a/this.d),r=a%this.d; return s+w+(r?' '+r+'/'+this.d:'')} return (this.n<0?'−':'')+a+'/'+this.d }
+}
+const F0=new Frac(0),F1=new Frac(1);
+
+/* Radicale semplificato: sqrt(n) per intero n -> {coef, rad} con rad libero da quadrati */
+function sqrtSempl(intN){
+  if(intN<0)return null; if(intN===0)return{coef:new Frac(0),rad:1};
+  let coef=1,rad=intN;
+  for(let p=2;p*p<=rad;p++){while(rad%(p*p)===0){rad/=p*p;coef*=p}}
+  return{coef:new Frac(coef),rad};
+}
+/* Numero nella forma p + q*sqrt(r), per le soluzioni esatte */
+function fmtSurd(p,q,r){
+  p=Frac.of(p);q=Frac.of(q);
+  if(q.isZero()||r===1){ const v=q.isZero()?p:p.add(q); return v.toMix(); }
+  const qs=q.sign()<0?'−':'+'; const qa=q.abs(); const qStr=qa.eq(F1)?'':qa.toString()+'·';
+  let base='';
+  if(!p.isZero())base=p.toMix();
+  const term=qStr+'√'+r;
+  if(!base)return (q.sign()<0?'−':'')+term;
+  return base+' '+qs+' '+term;
+}
+
+/* ================= POLINOMI in x a coefficienti razionali ================= */
+/* P.c[i] = coefficiente di x^i */
+class Poly{
+  constructor(c){ this.c=(c||[F0]).map(v=>Frac.of(v)); this.trim(); }
+  trim(){ while(this.c.length>1&&this.c[this.c.length-1].isZero())this.c.pop(); if(!this.c.length)this.c=[F0]; return this }
+  deg(){ return this.c.length-1 }
+  coef(i){ return this.c[i]||F0 }
+  isZero(){ return this.deg()===0&&this.c[0].isZero() }
+  add(o){ const n=Math.max(this.c.length,o.c.length),r=[]; for(let i=0;i<n;i++)r.push(this.coef(i).add(o.coef(i))); return new Poly(r) }
+  sub(o){ const n=Math.max(this.c.length,o.c.length),r=[]; for(let i=0;i<n;i++)r.push(this.coef(i).sub(o.coef(i))); return new Poly(r) }
+  mul(o){ if(this.isZero()||o.isZero())return new Poly([F0]); const r=Array(this.c.length+o.c.length-1).fill(null).map(()=>new Frac(0));
+    for(let i=0;i<this.c.length;i++)for(let j=0;j<o.c.length;j++)r[i+j]=r[i+j].add(this.c[i].mul(o.c[j])); return new Poly(r) }
+  scale(f){ f=Frac.of(f); return new Poly(this.c.map(v=>v.mul(f))) }
+  pow(n){ let r=new Poly([F1]); for(let i=0;i<n;i++)r=r.mul(this); return r }
+  evalF(x){ x=Frac.of(x); let s=new Frac(0),p=new Frac(1); for(const cf of this.c){s=s.add(cf.mul(p));p=p.mul(x)} return s }
+  eval(x){ let s=0,p=1; for(const cf of this.c){s+=cf.val()*p;p*=x} return s }
+  deriv(){ if(this.deg()===0)return new Poly([F0]); const r=[]; for(let i=1;i<this.c.length;i++)r.push(this.c[i].mul(new Frac(i))); return new Poly(r) }
+  integr(){ const r=[F0]; for(let i=0;i<this.c.length;i++)r.push(this.c[i].div(new Frac(i+1))); return new Poly(r) }
+  /* divisione sintetica per (x - r): ritorna quoziente se resto 0, altrimenti null */
+  divRadice(r){ r=Frac.of(r); const n=this.deg(); if(n<1)return null; const q=Array(n).fill(null).map(()=>new Frac(0)); let carry=new Frac(0);
+    for(let i=n;i>=1;i--){ q[i-1]=this.c[i].add(carry); carry=q[i-1].mul(r); }
+    const resto=this.c[0].add(carry); if(!resto.isZero())return null; return new Poly(q) }
+  toString(){ if(this.isZero())return '0'; const parti=[];
+    for(let i=this.deg();i>=0;i--){ const cf=this.c[i]; if(cf.isZero())continue;
+      const a=cf.abs(); let term;
+      if(i===0)term=a.toString();
+      else{ const base=i===1?'x':'x^'+i; term=(a.eq(F1)?'':a.toString()+'·')+base; }
+      if(!parti.length)parti.push((cf.sign()<0?'−':'')+term);
+      else parti.push((cf.sign()<0?'−':'+')+' '+term);
+    } return parti.join(' ').replace(/−/g,'−') }
+  toLatex(){ if(this.isZero())return '0'; const parti=[];
+    for(let i=this.deg();i>=0;i--){ const cf=this.c[i]; if(cf.isZero())continue;
+      const a=cf.abs(); const aL=a.d===1?String(a.n):'\\frac{'+a.n+'}{'+a.d+'}';
+      let term; if(i===0)term=aL; else{ const base=i===1?'x':'x^{'+i+'}'; term=(a.eq(F1)?'':aL)+base; }
+      if(!parti.length)parti.push((cf.sign()<0?'-':'')+term); else parti.push((cf.sign()<0?'-':'+')+term);
+    } return parti.join(' ') }
+}
+function polyDaStringa(s){ const ast=parseExpr(s); const p=astToPoly(ast); if(!p)throw new Error('Non è un polinomio in x: il motore simbolico lavora con polinomi a coefficienti razionali.'); return p }
+
+/* ================= PARSER di espressioni ================= */
+function tokenizza(s){
+  s=String(s).replace(/\s+/g,'').replace(/,/g,'.').replace(/π/g,'pi').replace(/√/g,'sqrt(').replace(/·/g,'*').replace(/×/g,'*').replace(/−/g,'-');
+  const toks=[]; let i=0;
+  while(i<s.length){ const ch=s[i];
+    if(/[0-9.]/.test(ch)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j]))j++; toks.push({t:'num',v:parseFloat(s.slice(i,j))}); i=j; continue }
+    if(/[a-zA-Z]/.test(ch)){ let j=i; while(j<s.length&&/[a-zA-Z]/.test(s[j]))j++; toks.push({t:'id',v:s.slice(i,j)}); i=j; continue }
+    if('+-*/^()'.includes(ch)){ toks.push({t:ch}); i++; continue }
+    throw new Error('Carattere non riconosciuto: '+ch);
+  }
+  return toks;
+}
+function parseExpr(s){
+  const toks=tokenizza(s); let pos=0;
+  const peek=()=>toks[pos], eat=t=>{ if(toks[pos]&&toks[pos].t===t){pos++;return true} return false };
+  function expr(){ let n=term(); while(peek()&&(peek().t==='+'||peek().t==='-')){ const op=toks[pos++].t; const r=term(); n={k:op==='+'?'add':'sub',a:n,b:r}; } return n }
+  function term(){ let n=factor(); while(peek()&&(peek().t==='*'||peek().t==='/'||peek().t==='num'||peek().t==='id'||peek().t==='(')){ let op='*'; if(peek().t==='/'||peek().t==='*')op=toks[pos++].t; const r=factor(); n={k:op==='*'?'mul':'div',a:n,b:r}; } return n }
+  function factor(){ let base=unary(); if(peek()&&peek().t==='^'){ pos++; const e=factor(); return {k:'pow',a:base,b:e}; } return base }
+  function unary(){ if(peek()&&peek().t==='-'){ pos++; return {k:'neg',a:unary()}; } if(peek()&&peek().t==='+'){ pos++; return unary(); } return atom() }
+  function atom(){ const tk=peek(); if(!tk)throw new Error('Espressione incompleta');
+    if(tk.t==='num'){ pos++; return {k:'num',v:tk.v}; }
+    if(tk.t==='('){ pos++; const n=expr(); if(!eat(')'))throw new Error('Manca una parentesi chiusa'); return n; }
+    if(tk.t==='id'){ pos++; const nome=tk.v;
+      if(nome==='x')return {k:'var'};
+      if(nome==='pi')return {k:'num',v:Math.PI};
+      if(nome==='e')return {k:'num',v:Math.E};
+      if(['sin','cos','tan','log','ln','sqrt','abs'].includes(nome)){ if(!eat('('))throw new Error('Dopo '+nome+' serve ('); const a=expr(); if(!eat(')'))throw new Error('Manca una parentesi chiusa'); return {k:'fun',f:nome==='sqrt'?'sqrt':nome,a}; }
+      return {k:'par',nome}; // parametro (es. k nel problem posing)
+    }
+    throw new Error('Simbolo inatteso: '+tk.t);
+  }
+  const ast=expr(); if(pos<toks.length)throw new Error('Espressione non valida verso la fine');
+  return ast;
+}
+function evalAst(n,x,par){
+  switch(n.k){
+    case 'num': return n.v;
+    case 'var': return x;
+    case 'par': return (par&&par[n.nome]!==undefined)?par[n.nome]:NaN;
+    case 'neg': return -evalAst(n.a,x,par);
+    case 'add': return evalAst(n.a,x,par)+evalAst(n.b,x,par);
+    case 'sub': return evalAst(n.a,x,par)-evalAst(n.b,x,par);
+    case 'mul': return evalAst(n.a,x,par)*evalAst(n.b,x,par);
+    case 'div': return evalAst(n.a,x,par)/evalAst(n.b,x,par);
+    case 'pow': return Math.pow(evalAst(n.a,x,par),evalAst(n.b,x,par));
+    case 'fun': { const v=evalAst(n.a,x,par); switch(n.f){ case 'sin':return Math.sin(v); case 'cos':return Math.cos(v); case 'tan':return Math.tan(v); case 'log':return Math.log10(v); case 'ln':return Math.log(v); case 'sqrt':return Math.sqrt(v); case 'abs':return Math.abs(v);} }
+  }
+  return NaN;
+}
+function fracDaNumero(v){ if(isInt(v))return new Frac(Math.round(v),1); const s=String(v); if(s.includes('.')){const d=s.split('.')[1].length; return new Frac(Math.round(v*Math.pow(10,d)),Math.pow(10,d));} throw new Error('Numero non razionale semplice: '+v) }
+/* Converte un AST in polinomio in x, se possibile; altrimenti null */
+function astToPoly(n){
+  switch(n.k){
+    case 'num': return new Poly([fracDaNumero(n.v)]);
+    case 'var': return new Poly([F0,F1]);
+    case 'par': return null;
+    case 'neg': { const p=astToPoly(n.a); return p?p.scale(new Frac(-1)):null }
+    case 'add': { const a=astToPoly(n.a),b=astToPoly(n.b); return a&&b?a.add(b):null }
+    case 'sub': { const a=astToPoly(n.a),b=astToPoly(n.b); return a&&b?a.sub(b):null }
+    case 'mul': { const a=astToPoly(n.a),b=astToPoly(n.b); return a&&b?a.mul(b):null }
+    case 'div': { const a=astToPoly(n.a),b=astToPoly(n.b); if(!a||!b||b.deg()!==0||b.c[0].isZero())return null; return a.scale(F1.div(b.c[0])) }
+    case 'pow': { const a=astToPoly(n.a); if(!a)return null; if(n.b.k==='num'&&isInt(n.b.v)&&n.b.v>=0&&n.b.v<=12)return a.pow(Math.round(n.b.v)); return null }
+    case 'fun': return null;
+  }
+  return null;
+}
+</script>
+
+<script>
+/* ================= SCOMPOSIZIONE IN FATTORI ================= */
+function divisori(n){ n=Math.abs(n); const d=[]; for(let i=1;i<=n;i++)if(n%i===0)d.push(i); return d }
+function radiciRazionali(p){
+  /* teorema delle radici razionali: p | termine noto, q | coeff. direttore */
+  if(p.deg()<1)return [];
+  const den=lcm(p.c[0].d,1); let P=p;
+  /* porta a coefficienti interi */
+  let L=1; for(const cf of p.c)L=lcm(L,cf.d); P=p.scale(new Frac(L));
+  const a0=P.c[0].n, an=P.c[P.deg()].n;
+  if(a0===0)return [new Frac(0)];
+  const cand=new Set();
+  for(const dv1 of divisori(a0))for(const dv2 of divisori(an)){ cand.add(new Frac(dv1,dv2).toString()); cand.add(new Frac(-dv1,dv2).toString()); }
+  const out=[]; for(const s of cand){ const f=Frac.of(0); const parti=s.includes('/')?s.split('/'):null;
+    const r=parti?new Frac(parseInt(parti[0]),parseInt(parti[1])):new Frac(parseInt(s));
+    if(p.evalF(r).isZero())out.push(r); }
+  return out;
+}
+function scomponi(p){
+  const steps=[]; const fattori=[]; let resto=p;
+  steps.push({m:p.toString()+' = ?',w:'Partiamo dal polinomio dato e cerchiamo i suoi fattori uno alla volta.'});
+  if(resto.deg()===0){ steps.push({m:'È un numero: non si scompone.',w:'Le costanti non hanno fattori in x.'}); return{steps,fattori:[],forma:p.toString()}; }
+  /* 1) raccoglimento a fattor comune */
+  let L=1; for(const cf of resto.c)L=lcm(L,cf.d);
+  const interi=resto.scale(new Frac(L));
+  let gI=0; for(const cf of interi.c){ if(cf.n!==0)gI=gcd(gI,Math.abs(cf.n)); }
+  let mEsp=0; while(mEsp<resto.c.length&&resto.c[mEsp].isZero())mEsp++;
+  if((gI>1||L>1||mEsp>0)&&resto.deg()>mEsp){
+    const fattoreC=Array(mEsp+1).fill(null).map(()=>new Frac(0)); fattoreC[mEsp]=new Frac(gI,L);
+    const fattore=new Poly(fattoreC);
+    const quoz=new Poly(interi.c.slice(mEsp).map(v=>v.div(new Frac(gI))));
+    fattori.push({p:fattore,desc:'raccoglimento a fattor comune'});
+    steps.push({m:p.toString()+' = ('+fattore.toString()+') · ('+quoz.toString()+')',w:'Raccoglimento a fattor comune: ogni termine è divisibile per '+fattore.toString()+'.'});
+    resto=quoz;
+  }
+  /* 2) radici razionali + Ruffini */
+  let guard=0;
+  while(resto.deg()>=2&&guard++<12){
+    const radici=radiciRazionali(resto);
+    if(!radici.length)break;
+    const r=radici[0]; const Q=resto.divRadice(r);
+    if(!Q)break;
+    fattori.push({p:new Poly([r.neg(),F1]),desc:'radice x = '+r.toMix()});
+    steps.push({m:'P('+r.toMix()+') = 0 → fattore (x '+(r.sign()<0?'+ '+r.abs().toMix():'− '+r.toMix())+')',w:'Teorema del resto e regola di Ruffini: se sostituendo r il polinomio vale 0, allora (x − r) lo divide esattamente.'});
+    resto=Q;
+  }
+  /* 3) quadratico residuo: differenza di quadrati o radici via Δ */
+  if(resto.deg()===2){
+    const a=resto.c[2],b=resto.c[1],c=resto.c[0]; let fatto=false;
+    if(b.isZero()&&a.sign()>0&&c.sign()<0){
+      const sa=sqrtRazQ(a), sc=sqrtRazQ(c.neg());
+      if(sa&&sc){ const f1=new Poly([sc.neg(),sa]),f2=new Poly([sc,sa]);
+        fattori.push({p:f1,desc:'differenza di quadrati'},{p:f2,desc:'differenza di quadrati'});
+        steps.push({m:'('+resto.toString()+') = ('+f1.toString()+') · ('+f2.toString()+')',w:'Differenza di quadrati: A² − B² = (A − B)(A + B).'});
+        resto=new Poly([F1]); fatto=true; }
+    }
+    if(!fatto){
+      const delta=b.mul(b).sub(a.mul(c).mul(new Frac(4)));
+      const sd=delta.sign()>=0?sqrtRazQ(delta):null;
+      if(sd){ const r1=b.neg().add(sd).div(a.mul(new Frac(2))), r2=b.neg().sub(sd).div(a.mul(new Frac(2)));
+        if(!a.eq(F1))fattori.push({p:new Poly([a]),desc:'coefficiente direttore'});
+        fattori.push({p:new Poly([r1.neg(),F1]),desc:'radice x = '+r1.toMix()},{p:new Poly([r2.neg(),F1]),desc:'radice x = '+r2.toMix()});
+        steps.push({m:'Trinomio con Δ = '+delta.toString()+' ≥ 0 → radici '+r1.toMix()+' e '+r2.toMix(),w:'Un trinomio ax²+bx+c con radici r₁ e r₂ si scompone come a(x−r₁)(x−r₂).'});
+        resto=new Poly([F1]); fatto=true;
+      }
+    }
+    if(!fatto){ fattori.push({p:resto,desc:'irriducibile su ℚ'}); steps.push({m:'Il fattore ('+resto.toString()+') non ha radici razionali: su ℚ non si scompone oltre.',w:'Non è un fallimento: alcuni polinomi sono «mattoni» indivisibili, come i numeri primi.'}); resto=new Poly([F1]); }
+  }
+  if(resto.deg()===1){ fattori.push({p:resto,desc:'fattore di 1° grado'}); resto=new Poly([F1]); }
+  else if(resto.deg()>=2){ fattori.push({p:resto,desc:'irriducibile su ℚ'}); steps.push({m:'Il fattore ('+resto.toString()+') non ha radici razionali: non si scompone oltre su ℚ.',w:'Per spezzarlo servirebbero le radici reali (spesso irrazionali) o i numeri complessi.'}); resto=new Poly([F1]); }
+  if(resto.deg()===0&&!resto.c[0].eq(F1)&&fattori.length){ fattori.unshift({p:new Poly([resto.c[0]]),desc:'costante'}); }
+  const forma=fattori.length?fattori.map(f=>f.p.deg()===0?f.p.toString():'('+f.p.toString()+')').join(' · '):p.toString();
+  steps.push({m:p.toString()+' = '+forma,w:'Verifica: moltiplicando tutti i fattori si riottiene esattamente il polinomio di partenza.'});
+  return{steps,fattori,forma};
+}
+/* Radice quadrata esatta di una Frac, se è un quadrato razionale; altrimenti null */
+function sqrtRazQ(f){ f=Frac.of(f); if(f.sign()<0)return null; const sn=sqrtSempl(f.n),sd=sqrtSempl(f.d); if(!sn||!sd)return null; if(sn.rad!==1||sd.rad!==1)return null; return sn.coef.div(sd.coef); }
+</script>
+
+<script>
+/* ================= EQUAZIONI ================= */
+function splitRel(s){
+  const m=String(s).match(/^(.*?)(<=|>=|<|>|=)(.*)$/);
+  if(!m)throw new Error('Manca il segno di relazione (=, <, >, ≤, ≥)');
+  return{lhs:m[1],op:m[2],rhs:m[3]};
+}
+/* Radici esatte di ax²+bx+c: ritorna {delta, tipo, r1, r2, num} */
+function radiciQuad(a,b,c){
+  const delta=b.mul(b).sub(a.mul(c).mul(new Frac(4)));
+  const out={delta};
+  if(delta.sign()<0){ out.tipo='nessuna'; return out }
+  if(delta.isZero()){ out.tipo='doppia'; out.r1=b.neg().div(a.mul(new Frac(2))); out.num=[out.r1.val()]; return out }
+  const sd=sqrtRazQ(delta);
+  if(sd){ out.tipo='razionali'; out.r1=b.neg().add(sd).div(a.mul(new Frac(2))); out.r2=b.neg().sub(sd).div(a.mul(new Frac(2))); out.num=[out.r1.val(),out.r2.val()]; return out }
+  /* forma con radicale: sqrt(delta) = coef*sqrt(rad)/delta.d */
+  const nd=delta.n*delta.d; const ss=sqrtSempl(nd);
+  const coef=new Frac(ss.coef,delta.d); /* sqrt(delta) = coef * sqrt(rad) */
+  const den=a.mul(new Frac(2));
+  out.tipo='radicali'; out.rad=ss.rad; out.coef=coef; out.base=b.neg(); out.den=den;
+  const sq=Math.sqrt(delta.val()); out.num=[(b.neg().val()+sq)/den.val(),(b.neg().val()-sq)/den.val()];
+  out.fmt=function(segno){ /* (base ± coef√rad)/den */
+    const P=this.base, Q=this.coef, R=this.rad, D=this.den;
+    const L=lcm(P.d,lcm(Q.d,D.d));
+    const pI=P.mul(new Frac(L)).n, qI=Q.mul(new Frac(L)).n, dI=D.mul(new Frac(L)).n;
+    const g=gcd(gcd(Math.abs(pI),Math.abs(qI)),Math.abs(dI))||1;
+    const p=pI/g,q=qI/g,d=dI/g;
+    const qAbs=Math.abs(q); const qStr=(qAbs===1?'':qAbs+'')+'√'+R;
+    let numStr; if(p===0)numStr=(segno<0?'−':'')+qStr; else numStr=p+' '+(segno<0?'−':'+')+' '+qStr;
+    if(d===1)return numStr; if(d===-1)return '−('+numStr.replace('−','+')+')';
+    return '('+numStr+')/'+d;
+  };
+  return out;
+}
+function risolviEq1(P){
+  const steps=[]; const a=P.coef(1),b=P.coef(0);
+  steps.push({m:P.toString()+' = 0',w:'Portiamo tutto al primo membro: un\'equazione è in equilibrio quando un lato vale 0.'});
+  if(a.isZero()){ return{steps,soluzione:b.isZero()?'Identità: vera per ogni x':'Impossibile: nessun valore di x può verificarla',num:[]} }
+  if(!b.isZero())steps.push({m:a.toString()+'·x = '+b.neg().toString(),w:'Spostiamo il termine noto a destra cambiandogli il segno (è la bilancia: togliamo lo stesso peso da entrambi i piatti).'});
+  const x=b.neg().div(a);
+  steps.push({m:'x = '+x.toMix()+(Math.abs(x.val())>=0&&x.d!==1?' ≈ '+x.val().toFixed(4).replace('.',','):''),w:'Dividiamo entrambi i membri per il coefficiente di x ('+a.toString()+'): la x resta da sola.'});
+  return{steps,soluzione:'x = '+x.toMix(),num:[x.val()]};
+}
+function risolviEq2(P,metodo){
+  const a=P.coef(2),b=P.coef(1),c=P.coef(0); const steps=[];
+  const R=radiciQuad(a,b,c);
+  steps.push({m:P.toString()+' = 0   con a = '+a.toString()+', b = '+b.toString()+', c = '+c.toString(),w:'Riconosciamo i coefficienti del trinomio ax² + bx + c.'});
+  if(metodo==='completamento'){
+    const ba=b.div(a), ca=c.div(a);
+    steps.push({m:'x² + ('+ba.toString()+')·x + ('+ca.toString()+') = 0',w:'Dividiamo tutto per a: il coefficiente di x² diventa 1.'});
+    steps.push({m:'x² + ('+ba.toString()+')·x = '+ca.neg().toString(),w:'Spostiamo il termine noto a destra.'});
+    const meta=ba.div(new Frac(2)); const agg=meta.mul(meta);
+    steps.push({m:'x² + ('+ba.toString()+')·x + '+agg.toString()+' = '+ca.neg().add(agg).toString(),w:'Completamento del quadrato: aggiungiamo a entrambi i membri (b/2)² = '+agg.toString()+', così a sinistra nasce un quadrato perfetto.'});
+    steps.push({m:'(x + ('+meta.toString()+'))² = '+ca.neg().add(agg).toString(),w:'Il trinomio a sinistra è proprio (x + b/2)²: lo riconosci dal doppio prodotto.'});
+    if(R.tipo==='nessuna'){ steps.push({m:'Un quadrato non può essere negativo: nessuna soluzione reale.',w:'Il secondo membro è negativo, ma un quadrato è sempre ≥ 0.'}); return{steps,soluzione:'Nessuna soluzione reale (Δ < 0)',num:[],R}; }
+    const dx=ca.neg().add(agg);
+    if(R.tipo==='razionali'||R.tipo==='doppia'){
+      const sd=sqrtRazQ(dx);
+      steps.push({m:'x + ('+meta.toString()+') = ± '+sd.toMix(),w:'Estraiamo la radice quadrata: attenzione, un quadrato ha due radici opposte (±).'});
+      steps.push({m:'x = '+R.r1.toMix()+(R.tipo==='doppia'?'':'   oppure   x = '+R.r2.toMix()),w:'Isoliamo la x spostando il termine noto.'});
+    } else {
+      steps.push({m:'x = '+R.fmt(+1)+'   oppure   x = '+R.fmt(-1),w:'Estraiamo la radice (irrazionale) e isoliamo la x: le soluzioni esatte contengono √'+R.rad+'.'});
+    }
+    return{steps,soluzione:soluzioneEq2(R),num:R.num,R};
+  }
+  if(metodo==='grafico'){
+    steps.push({m:'y = '+P.toString(),w:'Metodo grafico: le soluzioni sono le ascisse dei punti in cui la parabola incontra l\'asse x.'});
+    const xv=b.neg().div(a.mul(new Frac(2)));
+    steps.push({m:'Vertice: xᵥ = −b/(2a) = '+xv.toMix()+',  yᵥ = '+P.evalF(xv).toMix(),w:'Il vertice è il punto più alto o più basso della parabola: da lì capiamo dove «vive» la curva.'});
+    if(R.tipo==='nessuna')steps.push({m:'Δ = '+R.delta.toString()+' < 0: la parabola non tocca mai l\'asse x.',w:'Guarda il grafico qui sotto: la curva resta tutta sopra (o sotto) l\'asse.'});
+    else if(R.tipo==='doppia')steps.push({m:'Δ = 0: la parabola è tangente all\'asse x in x = '+R.r1.toMix(),w:'Un solo punto di contatto: le due soluzioni coincidono.'});
+    else steps.push({m:'Δ = '+R.delta.toString()+' > 0: la parabola taglia l\'asse x in due punti.',w:'Le ascisse di quei due punti sono le soluzioni: leggile dal grafico e confrontale con la formula.'});
+    steps.push({m:soluzioneEq2(R),w:'Confronto: il metodo grafico e la formula devono dare gli stessi valori.'});
+    return{steps,soluzione:soluzioneEq2(R),num:R.num,R,grafico:P.toString()};
+  }
+  /* formula risolutiva */
+  steps.push({m:'Δ = b² − 4ac = ('+b.toString()+')² − 4·('+a.toString()+')·('+c.toString()+') = '+R.delta.toString(),w:'Il discriminante Δ decide tutto: se è negativo non ci sono soluzioni reali, se è zero ce n\'è una doppia, se è positivo ce ne sono due.'});
+  if(R.tipo==='nessuna'){ steps.push({m:'Δ < 0 → nessuna soluzione reale.',w:'Sotto radice comparirebbe un numero negativo: nei reali è impossibile.'}); return{steps,soluzione:'Nessuna soluzione reale (Δ < 0)',num:[],R}; }
+  if(R.tipo==='doppia'){ steps.push({m:'x = −b/(2a) = '+R.r1.toMix(),w:'Δ = 0: le due soluzioni coincidono in una sola (doppia).'}); return{steps,soluzione:'x = '+R.r1.toMix()+' (soluzione doppia)',num:R.num,R}; }
+  if(R.tipo==='razionali'){
+    steps.push({m:'√Δ = '+sqrtRazQ(R.delta).toMix(),w:'La radice di Δ è esatta: le soluzioni saranno numeri razionali.'});
+    steps.push({m:'x₁ = (−b + √Δ)/(2a) = '+R.r1.toMix(),w:'Applichiamo la formula con il segno +.'});
+    steps.push({m:'x₂ = (−b − √Δ)/(2a) = '+R.r2.toMix(),w:'Applichiamo la formula con il segno −.'});
+  } else {
+    steps.push({m:'√Δ = √'+(R.delta.d===1?R.delta.n:R.delta.toString())+' = '+R.coef.toString()+'·√'+R.rad,w:'Portiamo fuori dalla radice tutti i fattori quadrati: la radice si semplifica.'});
+    steps.push({m:'x₁ = '+R.fmt(+1)+'  ≈ '+R.num[0].toFixed(4).replace('.',','),w:'Soluzione esatta con radicale, e il suo valore approssimato.'});
+    steps.push({m:'x₂ = '+R.fmt(-1)+'  ≈ '+R.num[1].toFixed(4).replace('.',','),w:'La seconda soluzione, con il segno opposto davanti alla radice.'});
+  }
+  return{steps,soluzione:soluzioneEq2(R),num:R.num,R};
+}
+function soluzioneEq2(R){
+  if(R.tipo==='nessuna')return 'Nessuna soluzione reale (Δ < 0)';
+  if(R.tipo==='doppia')return 'x = '+R.r1.toMix()+' (doppia)';
+  if(R.tipo==='razionali')return 'x₁ = '+R.r1.toMix()+'   ·   x₂ = '+R.r2.toMix();
+  return 'x₁ = '+R.fmt(+1)+'   ·   x₂ = '+R.fmt(-1);
+}
+
+/* ================= SISTEMI LINEARI (parser dedicato x,y) ================= */
+function parseLineareXY(s){
+  s=String(s).replace(/\s+/g,'').replace(/,/g,'.').replace(/−/g,'-');
+  const rel=splitRel(s);
+  function lato(t){
+    let a=new Frac(0),b=new Frac(0),cost=new Frac(0);
+    const termini=t.match(/[+-]?[^+-]+/g)||[];
+    for(const raw of termini){
+      let segno=1,tt=raw; if(tt[0]==='+')tt=tt.slice(1); if(tt[0]==='-'){segno=-1;tt=tt.slice(1)}
+      const mv=tt.match(/^([\d./]*)?([xy])$/);
+      if(mv){ const cf=!mv[1]?new Frac(1):fracDaStringa(mv[1]); const v=cf.mul(new Frac(segno)); if(mv[2]==='x')a=a.add(v); else b=b.add(v); continue }
+      if(/^[\d./]+$/.test(tt)){ cost=cost.add(fracDaStringa(tt).mul(new Frac(segno))); continue }
+      throw new Error('Termine non riconosciuto: '+raw+' (usa solo x, y, numeri e frazioni)');
+    }
+    return{a,b,cost};
+  }
+  const L=lato(rel.lhs), R=lato(rel.rhs);
+  return{a:L.a.sub(R.a), b:L.b.sub(R.b), c:R.cost.sub(L.cost)}; /* ax+by=c */
+}
+function fracDaStringa(s){ if(s.includes('/')){const p=s.split('/');return new Frac(parseInt(p[0]),parseInt(p[1]))} return fracDaNumero(parseFloat(s)) }
+function risolviSistema(e1,e2){
+  const steps=[];
+  steps.push({m:'{ '+fmtEqXY(e1)+' ; '+fmtEqXY(e2)+' }',w:'Portiamo entrambe le equazioni nella forma ax + by = c.'});
+  const D=e1.a.mul(e2.b).sub(e2.a.mul(e1.b));
+  if(D.isZero()){
+    const parallele=e1.a.mul(e2.c).sub(e2.a.mul(e1.c));
+    return{steps,soluzione:parallele.isZero()?'Sistema indeterminato: le due equazioni descrivono la stessa retta (infinite soluzioni)':'Sistema impossibile: rette parallele, nessuna soluzione',num:[]};
+  }
+  steps.push({m:'Metodo di Cramer: D = a₁b₂ − a₂b₁ = '+D.toString(),w:'Il determinante D ≠ 0 garantisce una e una sola soluzione: le rette si incontrano in un punto.'});
+  const Dx=e1.c.mul(e2.b).sub(e2.c.mul(e1.b)), Dy=e1.a.mul(e2.c).sub(e2.a.mul(e1.c));
+  const x=Dx.div(D), y=Dy.div(D);
+  steps.push({m:'x = Dx/D = '+Dx.toString()+'/'+D.toString()+' = '+x.toMix(),w:'Sostituiamo nel determinante la colonna dei termini noti al posto dei coefficienti di x.'});
+  steps.push({m:'y = Dy/D = '+Dy.toString()+'/'+D.toString()+' = '+y.toMix(),w:'Stessa idea per la y.'});
+  steps.push({m:'Verifica: '+e1.a.toString()+'·('+x.toMix()+') + '+e1.b.toString()+'·('+y.toMix()+') = '+e1.a.mul(x).add(e1.b.mul(y)).toMix()+' ✓',w:'La coppia trovata soddisfa la prima equazione (e anche la seconda): è davvero l\'intersezione.'});
+  return{steps,soluzione:'x = '+x.toMix()+'   ·   y = '+y.toMix(),num:[x.val(),y.val()],x,y};
+}
+function fmtEqXY(e){ const px=e.a.isZero()?'':(e.a.eq(F1)?'x':e.a.toString()+'x'); const py=e.b.isZero()?'':(e.b.sign()<0?' − '+(e.b.abs().eq(F1)?'y':e.b.abs().toString()+'y'):(px?' + ':'')+(e.b.eq(F1)?'y':e.b.toString()+'y')); return (px+py||'0')+' = '+e.c.toString() }
+
+/* ================= DISEQUAZIONI ================= */
+function risolviDiseq(P,op){
+  const steps=[];
+  steps.push({m:P.toString()+' '+op+' 0',w:'Portiamo tutto al primo membro e studiamo il segno del polinomio.'});
+  if(P.deg()===1){
+    const a=P.coef(1),b=P.coef(0); const x0=b.neg().div(a);
+    steps.push({m:P.toString()+' = 0  →  x = '+x0.toMix(),w:'Troviamo prima dove il polinomio si annulla: è il punto che separa i segni.'});
+    const crescente=a.sign()>0;
+    steps.push({m:'Il coefficiente di x è '+(crescente?'positivo: la retta sale, negativa a sinistra di '+x0.toMix()+' e positiva a destra':'negativo: la retta scende, positiva a sinistra e negativa a destra')+'.',w:'Una retta cambia segno esattamente nel suo zero.'});
+    let sol;
+    if(op==='>')sol=crescente?'x > '+x0.toMix():'x < '+x0.toMix();
+    else if(op==='>=')sol=crescente?'x ≥ '+x0.toMix():'x ≤ '+x0.toMix();
+    else if(op==='<')sol=crescente?'x < '+x0.toMix():'x > '+x0.toMix();
+    else if(op==='<=')sol=crescente?'x ≤ '+x0.toMix():'x ≥ '+x0.toMix();
+    else sol='x = '+x0.toMix();
+    steps.push({m:'Soluzione: '+sol,w:'Leggiamo dal grafico dei segni l\'intervallo richiesto.'});
+    return{steps,soluzione:sol};
+  }
+  if(P.deg()===2){
+    const a=P.coef(2),b=P.coef(1),c=P.coef(0); const R=radiciQuad(a,b,c);
+    steps.push({m:'Δ = '+R.delta.toString(),w:'Cerchiamo gli zeri del trinomio: dividono l\'asse x in intervalli di segno costante.'});
+    const su=a.sign()>0;
+    if(R.tipo==='nessuna'){
+      steps.push({m:'Nessuno zero reale: la parabola non tocca l\'asse x ed è tutta '+(su?'sopra (sempre positiva)':'sotto (sempre negativa)')+'.',w:'Senza zeri, il segno è ovunque quello del coefficiente a.'});
+      const semprePos=su; let sol;
+      if(op==='>')sol=semprePos?'Tutti gli x reali (ℝ)':'Nessun x (∅)';
+      else if(op==='>=')sol=semprePos?'Tutti gli x reali (ℝ)':'Nessun x (∅)';
+      else if(op==='<')sol=semprePos?'Nessun x (∅)':'Tutti gli x reali (ℝ)';
+      else if(op==='<=')sol=semprePos?'Nessun x (∅)':'Tutti gli x reali (ℝ)';
+      else sol='Nessun x (∅)';
+      return{steps,soluzione:sol};
+    }
+    const rMin=Math.min(...R.num), rMax=Math.max(...R.num);
+    const fMin=R.tipo==='razionali'?(R.num[0]<=R.num[1]?R.r1:R.r2):null, fMax=R.tipo==='razionali'?(R.num[0]<=R.num[1]?R.r2:R.r1):null;
+    const sMin=R.tipo==='razionali'?fMin.toMix():(R.num[0]<=R.num[1]?R.fmt(+1):R.fmt(-1));
+    const sMax=R.tipo==='razionali'?fMax.toMix():(R.num[0]<=R.num[1]?R.fmt(-1):R.fmt(+1));
+    if(R.tipo==='doppia'){
+      steps.push({m:'Zero doppio in x = '+sMin+': la parabola tocca l\'asse senza attraversarlo.',w:'Il segno è lo stesso da entrambe le parti, tranne nel punto di contatto dove vale 0.'});
+      let sol;
+      if(op==='>')sol=su?'x ≠ '+sMin:'∅'; else if(op==='>=')sol=su?'ℝ':'x = '+sMin;
+      else if(op==='<')sol=su?'∅':'x ≠ '+sMin; else if(op==='<=')sol=su?'x = '+sMin:'ℝ'; else sol='x = '+sMin;
+      steps.push({m:'Soluzione: '+sol,w:'Traduciamo il grafico dei segni.'});
+      return{steps,soluzione:sol};
+    }
+    steps.push({m:'Zeri: x₁ = '+sMin+', x₂ = '+sMax+'. Parabola con concavità verso '+(su?'l\'alto':'il basso')+'.',w:'Fuori dall\'intervallo delle radici il trinomio ha il segno di a; dentro, il segno opposto.'});
+    let sol;
+    if(su){ if(op==='>')sol='x < '+sMin+'  ∨  x > '+sMax; else if(op==='>=')sol='x ≤ '+sMin+'  ∨  x ≥ '+sMax; else if(op==='<')sol=sMin+' < x < '+sMax; else if(op==='<=')sol=sMin+' ≤ x ≤ '+sMax; else sol='x = '+sMin+' ∨ x = '+sMax; }
+    else { if(op==='>')sol=sMin+' < x < '+sMax; else if(op==='>=')sol=sMin+' ≤ x ≤ '+sMax; else if(op==='<')sol='x < '+sMin+'  ∨  x > '+sMax; else if(op==='<=')sol='x ≤ '+sMin+'  ∨  x ≥ '+sMax; else sol='x = '+sMin+' ∨ x = '+sMax; }
+    steps.push({m:'Soluzione: '+sol,w:'Leggiamo gli intervalli col segno richiesto (∨ significa «oppure»).'});
+    return{steps,soluzione:sol};
+  }
+  return{steps,soluzione:'Il motore tratta disequazioni fino al 2° grado: per gradi superiori prova la valutazione numerica o il grafico.'};
+}
+
+/* ================= DERIVATE (su AST) ================= */
+function astStr(n){
+  switch(n.k){
+    case 'num': return isInt(n.v)?String(Math.round(n.v)):String(n.v).replace('.',',');
+    case 'var': return 'x'; case 'par': return n.nome;
+    case 'neg': return '−('+astStr(n.a)+')';
+    case 'add': return astStr(n.a)+' + '+astStr(n.b);
+    case 'sub': return astStr(n.a)+' − '+astStr(n.b);
+    case 'mul': return '('+astStr(n.a)+')·('+astStr(n.b)+')';
+    case 'div': return '('+astStr(n.a)+')/('+astStr(n.b)+')';
+    case 'pow': return '('+astStr(n.a)+')^'+astStr(n.b);
+    case 'fun': return n.f+'('+astStr(n.a)+')';
+  } return '?';
+}
+function semplifica(n){
+  if(!n||typeof n!=='object')return n;
+  if(n.k==='neg'){ const a=semplifica(n.a); if(a.k==='num')return{k:'num',v:-a.v}; if(a.k==='neg')return a.a; return{k:'neg',a} }
+  if(n.k==='add'||n.k==='sub'||n.k==='mul'||n.k==='div'){
+    const a=semplifica(n.a),b=semplifica(n.b);
+    if(a.k==='num'&&b.k==='num'){ const v=n.k==='add'?a.v+b.v:n.k==='sub'?a.v-b.v:n.k==='mul'?a.v*b.v:a.v/b.v; if(isFinite(v))return{k:'num',v} }
+    if(n.k==='add'){ if(a.k==='num'&&a.v===0)return b; if(b.k==='num'&&b.v===0)return a }
+    if(n.k==='sub'){ if(b.k==='num'&&b.v===0)return a; if(a.k==='num'&&a.v===0)return{k:'neg',a:b} }
+    if(n.k==='mul'){ if((a.k==='num'&&a.v===0)||(b.k==='num'&&b.v===0))return{k:'num',v:0}; if(a.k==='num'&&a.v===1)return b; if(b.k==='num'&&b.v===1)return a }
+    if(n.k==='div'){ if(a.k==='num'&&a.v===0)return{k:'num',v:0}; if(b.k==='num'&&b.v===1)return a }
+    return{k:n.k,a,b};
+  }
+  if(n.k==='pow'){ const a=semplifica(n.a),b=semplifica(n.b); if(b.k==='num'&&b.v===0)return{k:'num',v:1}; if(b.k==='num'&&b.v===1)return a; if(a.k==='num'&&b.k==='num')return{k:'num',v:Math.pow(a.v,b.v)}; return{k:'pow',a,b} }
+  if(n.k==='fun'){ return{k:'fun',f:n.f,a:semplifica(n.a)} }
+  return n;
+}
+function derivAst(n){
+  switch(n.k){
+    case 'num': return{k:'num',v:0};
+    case 'var': return{k:'num',v:1};
+    case 'par': return{k:'num',v:0};
+    case 'neg': return{k:'neg',a:derivAst(n.a)};
+    case 'add': return{k:'add',a:derivAst(n.a),b:derivAst(n.b)};
+    case 'sub': return{k:'sub',a:derivAst(n.a),b:derivAst(n.b)};
+    case 'mul': return{k:'add',a:{k:'mul',a:derivAst(n.a),b:n.b},b:{k:'mul',a:n.a,b:derivAst(n.b)}};
+    case 'div': return{k:'div',a:{k:'sub',a:{k:'mul',a:derivAst(n.a),b:n.b},b:{k:'mul',a:n.a,b:derivAst(n.b)}},b:{k:'pow',a:n.b,b:{k:'num',v:2}}};
+    case 'pow': {
+      if(n.b.k==='num'){ const e=n.b.v; return{k:'mul',a:{k:'mul',a:{k:'num',v:e},b:{k:'pow',a:n.a,b:{k:'num',v:e-1}}},b:derivAst(n.a)} }
+      if(n.a.k==='num'){ return{k:'mul',a:n,b:{k:'num',v:Math.log(n.a.v)}} } /* a^x -> a^x ln a (u'=1 se u=x; casi composti: approssimazione dichiarata) */
+      throw new Error('Derivata di potenza con base ed esponente variabili: fuori dal perimetro scolastico del motore.');
+    }
+    case 'fun': { const u=n.a, du=derivAst(u);
+      switch(n.f){
+        case 'sin': return{k:'mul',a:{k:'fun',f:'cos',a:u},b:du};
+        case 'cos': return{k:'mul',a:{k:'neg',a:{k:'fun',f:'sin',a:u}},b:du};
+        case 'tan': return{k:'div',a:du,b:{k:'pow',a:{k:'fun',f:'cos',a:u},b:{k:'num',v:2}}};
+        case 'ln': return{k:'div',a:du,b:u};
+        case 'log': return{k:'div',a:du,b:{k:'mul',a:u,b:{k:'num',v:Math.LN10}}};
+        case 'sqrt': return{k:'div',a:du,b:{k:'mul',a:{k:'num',v:2},b:{k:'fun',f:'sqrt',a:u}}};
+        case 'abs': throw new Error('La derivata di |x| non esiste in x=0 e si tratta per casi: fuori dal perimetro automatico.');
+      }
+    }
+  }
+  throw new Error('Elemento non derivabile dal motore.');
+}
+function nomeRegola(n){
+  switch(n.k){ case 'mul':return 'Regola del prodotto: (f·g)′ = f′·g + f·g′'; case 'div':return 'Regola del quoziente: (f/g)′ = (f′·g − f·g′)/g²'; case 'pow':return 'Regola della potenza, con la regola della catena se la base è composta'; case 'fun':return 'Derivata della funzione elementare, con regola della catena per l\'argomento'; case 'add':case 'sub':return 'La derivata di una somma/differenza è la somma/differenza delle derivate'; default:return 'Regola di derivazione di base' }
+}
+
+/* ================= LIMITI ================= */
+function risolviLimite(fStr,puntoStr){
+  const steps=[]; const ast=parseExpr(fStr);
+  const P=astToPoly(ast);
+  /* funzioni razionali P/Q scritte come divisione di polinomi */
+  let numP=null,denP=null;
+  if(ast.k==='div'){ numP=astToPoly(ast.a); denP=astToPoly(ast.b); }
+  const inf=puntoStr==='inf'||puntoStr==='+inf'||puntoStr==='∞';
+  const minf=puntoStr==='-inf'||puntoStr==='-∞';
+  if(inf||minf){
+    const sgn=minf?-1:1;
+    steps.push({m:'lim per x → '+(minf?'−∞':'+∞')+' di '+fStr,w:'Studiamo il comportamento agli estremi del dominio.'});
+    if(numP&&denP){
+      const dn=numP.deg(),dd=denP.deg();
+      if(dn<dd){ steps.push({m:'Grado numeratore ('+dn+') < grado denominatore ('+dd+') → limite 0',w:'Il denominatore «corre» più veloce: la frazione si schiaccia a zero.'}); return{steps,soluzione:'0'} }
+      if(dn===dd){ const r=numP.coef(dn).div(denP.coef(dd)); steps.push({m:'Stesso grado: contano solo i coefficienti direttori → '+r.toMix(),w:'Per x grandissimo, i termini di grado massimo dominano tutti gli altri.'}); return{steps,soluzione:r.toMix()} }
+      const lc=numP.coef(dn).div(denP.coef(dd)); const diff=dn-dd; let segno=lc.sign(); if(minf&&diff%2===1)segno=-segno;
+      steps.push({m:'Grado numeratore maggiore: il limite è infinito, con segno '+(segno>0?'+':'−'),w:'Il numeratore vince: resta il segno del rapporto dei coefficienti direttori (e la parità della differenza di grado, se x→−∞).'});
+      return{steps,soluzione:(segno>0?'+∞':'−∞')};
+    }
+    const v1=evalAst(ast,sgn*1e6),v2=evalAst(ast,sgn*1e7);
+    steps.push({m:'Valutazione numerica: f('+(sgn*1e6)+') ≈ '+v1.toExponential(3)+' ; f('+(sgn*1e7)+') ≈ '+v2.toExponential(3),w:'Il motore non riconosce la forma simbolica: stimiamo il comportamento con valori enormi.'});
+    let sol; if(Math.abs(v2)<1e-6)sol='0 (stima numerica)'; else if(Math.abs(v2)>1e6)sol=(v2>0?'+∞':'−∞')+' (stima numerica)'; else sol='≈ '+v2.toFixed(4).replace('.',',')+' (stima numerica)';
+    return{steps,soluzione:sol};
+  }
+  const x0=parseFloat(String(puntoStr).replace(',','.'));
+  if(isNaN(x0))throw new Error('Punto non valido: scrivi un numero, inf o -inf');
+  const x0F=fracDaNumero(x0);
+  steps.push({m:'lim per x → '+x0+' di '+fStr,w:'Prima prova: sostituzione diretta. Se viene una forma indeterminata 0/0, semplifichiamo.'});
+  if(numP&&denP){
+    let N=numP,D=denP,guard=0;
+    while(guard++<6){
+      const dv=D.evalF(x0F);
+      if(!dv.isZero()){ const r=N.evalF(x0F).div(dv); steps.push({m:'Sostituzione: ('+N.evalF(x0F).toString()+')/('+dv.toString()+') = '+r.toMix(),w:'Il denominatore non si annulla: il limite è il valore della funzione (continuità).'}); return{steps,soluzione:r.toMix()} }
+      const nv=N.evalF(x0F);
+      if(!nv.isZero()){
+        const sS=N.eval(x0+0.001)/D.eval(x0+0.001), sD=N.eval(x0-0.001)/D.eval(x0-0.001);
+        steps.push({m:'Il numeratore tende a '+nv.toString()+' ≠ 0 e il denominatore a 0: limite infinito. Da destra '+(sS>0?'+∞':'−∞')+', da sinistra '+(sD>0?'+∞':'−∞')+'.',w:'Studiamo il segno appena a destra e appena a sinistra del punto.'});
+        return{steps,soluzione:(Math.sign(sS)===Math.sign(sD)?(sS>0?'+∞':'−∞'):'Non esiste (limiti destro e sinistro diversi): →'+(sS>0?'+∞':'−∞')+', ←'+(sD>0?'+∞':'−∞'))};
+      }
+      steps.push({m:'Forma indeterminata 0/0: (x − '+x0+') divide sia numeratore sia denominatore.',w:'Teorema del resto: se un polinomio si annulla in x₀, contiene il fattore (x − x₀). Semplifichiamolo.'});
+      const N2=N.divRadice(x0F), D2=D.divRadice(x0F);
+      if(!N2||!D2){ steps.push({m:'Semplificazione non riuscita con fattori razionali: passo alla stima numerica.',w:'Onestà del motore: qui serve un CAS completo.'}); break }
+      N=N2;D=D2;
+      steps.push({m:'Dopo la semplificazione: ('+N.toString()+') / ('+D.toString()+')',w:'La funzione semplificata coincide con l\'originale per x ≠ '+x0+': ha lo stesso limite.'});
+    }
+  }
+  const eps=1e-5; const vl=evalAst(ast,x0-eps), vr=evalAst(ast,x0+eps);
+  steps.push({m:'Stima numerica: da sinistra ≈ '+vl.toFixed(5).replace('.',',')+', da destra ≈ '+vr.toFixed(5).replace('.',',')+'.',w:'Avvicinandoci al punto, i valori si stabilizzano sullo stesso numero.'});
+  if(isFinite(vl)&&isFinite(vr)&&Math.abs(vl-vr)<0.01)return{steps,soluzione:'≈ '+((vl+vr)/2).toFixed(4).replace('.',',')+' (stima numerica)'};
+  return{steps,soluzione:'Non determinabile con certezza dal motore: prova il grafico per visualizzarlo.'};
+}
+
+/* ================= MATRICI ================= */
+function parseMatrice(txt){
+  const righe=String(txt).trim().split(/\n|;/).map(r=>r.trim()).filter(Boolean).map(r=>r.split(/[\s,]+/).filter(Boolean).map(fracDaStringa));
+  const n=righe.length; if(!n||righe.some(r=>r.length!==n))throw new Error('Scrivi una matrice quadrata: righe separate da ; o a capo, numeri separati da spazi.');
+  return righe;
+}
+function detMat(M){
+  const n=M.length;
+  if(n===2)return M[0][0].mul(M[1][1]).sub(M[0][1].mul(M[1][0]));
+  if(n===3){ let s=new Frac(0); for(let i=0;i<3;i++){ let p=new Frac(1),q=new Frac(1); for(let j=0;j<3;j++){ p=p.mul(M[j][(i+j)%3]); q=q.mul(M[j][(i-j+6)%3]); } s=s.add(p).sub(q); } return s }
+  throw new Error('Il motore tratta matrici 2×2 e 3×3.');
+}
+function risolviMatriceSistema(M,termini){
+  const n=M.length; const D=detMat(M); const steps=[];
+  steps.push({m:'det(A) = '+D.toString(),w:'Metodo di Cramer: se il determinante è diverso da 0, il sistema ha una sola soluzione.'});
+  if(D.isZero())return{steps,soluzione:'det = 0: sistema impossibile o indeterminato (dipende dai termini noti).'};
+  const nomi=['x','y','z']; const sol=[];
+  for(let col=0;col<n;col++){
+    const Mc=M.map((r,i)=>r.map((v,j)=>j===col?termini[i]:v));
+    const Dc=detMat(Mc); const v=Dc.div(D); sol.push(v);
+    steps.push({m:nomi[col]+' = '+Dc.toString()+'/'+D.toString()+' = '+v.toMix(),w:'Sostituiamo la colonna '+(col+1)+' con i termini noti e calcoliamo il determinante.'});
+  }
+  return{steps,soluzione:sol.map((v,i)=>nomi[i]+' = '+v.toMix()).join('   ·   ')};
+}
+</script>
+
+<script>
+/* ================= STATO E PROGRESSI ================= */
+const CHIAVE='risolviGB1';
+let DB={fascia:'medie',svolti:0,puntiSfida:0,livelloSfida:0,testSaltoFatto:false,erroriTrovati:0,dimCompletate:0,archivio:[],registro:[]};
+try{ const raw=localStorage.getItem(CHIAVE); if(raw)DB=Object.assign(DB,JSON.parse(raw)); }catch(e){}
+function salvaDB(){ try{localStorage.setItem(CHIAVE,JSON.stringify(DB))}catch(e){} }
+function registra(tipo,desc){ DB.svolti++; DB.registro.unshift({tipo,desc,data:new Date().toLocaleDateString('it-IT')}); DB.registro=DB.registro.slice(0,60); salvaDB(); }
+
+/* ================= RENDERING SVOLGIMENTI ================= */
+let ultimoSvolgimento=null;
+function passiHTML(steps){
+  return '<div class="steps">'+steps.map(st=>'<div class="step"><div class="n"></div><div><span class="math">'+esc(st.m)+'</span>'+(st.w?'<span class="why">💡 '+esc(st.w)+'</span>':'')+'</div></div>').join('')+'</div>';
+}
+function mostraSvolgimento(el,titolo,res){
+  ultimoSvolgimento={titolo,steps:res.steps,soluzione:res.soluzione};
+  el.innerHTML='<h3>'+esc(titolo)+'</h3>'+passiHTML(res.steps)+
+    '<div class="risultato">✅ <b>Risultato:</b> '+esc(res.soluzione)+'</div>'+
+    '<button class="btn grey small" onclick="stampaSvolgimento()">🖨 Stampa / salva PDF</button> '+
+    '<button class="btn grey small" onclick="copiaLatex()">📋 Copia LaTeX</button> <span class="mut" id="msgLatex"></span>';
+}
+function mathToLatex(m){
+  return m.replace(/√(\d+)/g,'\\sqrt{$1}').replace(/\^(\d+)/g,'^{$1}').replace(/·/g,'\\cdot ').replace(/−/g,'-').replace(/Δ/g,'\\Delta ').replace(/π/g,'\\pi ').replace(/∞/g,'\\infty ').replace(/≤/g,'\\le ').replace(/≥/g,'\\ge ').replace(/≠/g,'\\ne ').replace(/∨/g,'\\lor ').replace(/ℝ/g,'\\mathbb{R}').replace(/∅/g,'\\emptyset');
+}
+function copiaLatex(){
+  if(!ultimoSvolgimento)return;
+  const L=ultimoSvolgimento;
+  let tex='\\textbf{'+L.titolo.replace(/[^a-zA-Z0-9àèéìòù ]/g,'')+'}\\\\\n';
+  L.steps.forEach((st,i)=>{ tex+=(i+1)+'. $'+mathToLatex(st.m)+'$\\\\\n'; });
+  tex+='\\textbf{Risultato:} $'+mathToLatex(L.soluzione)+'$';
+  const fatto=()=>{ const m=$('msgLatex'); if(m)m.textContent='LaTeX copiato negli appunti ✓'; };
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tex).then(fatto).catch(()=>prompt('Copia il codice LaTeX:',tex));
+  else prompt('Copia il codice LaTeX:',tex);
+}
+function stampaSvolgimento(){
+  if(!ultimoSvolgimento)return;
+  const L=ultimoSvolgimento;
+  $('stampa').innerHTML='<h1>'+esc(L.titolo)+'</h1><p>App Risolvi Algebra e Geometria di Bisesi Gianluca — svolgimento passo-passo</p>'+
+    L.steps.map((st,i)=>'<div class="step"><b>'+(i+1)+'.</b> <span class="math">'+esc(st.m)+'</span>'+(st.w?'<div class="why">'+esc(st.w)+'</div>':'')+'</div>').join('')+
+    '<div class="ris">Risultato: '+esc(L.soluzione)+'</div>';
+  window.print();
+}
+
+/* ================= TABS E FASCIA ================= */
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('.sect').forEach(s=>s.classList.remove('on')); $('v-'+b.dataset.v).classList.add('on');
+  if(b.dataset.v==='grafici'){disegnaGrafico();disegnaParRet()}
+  if(b.dataset.v==='prog')renderProgressi();
+  if(b.dataset.v==='crea')renderArchivio();
+}));
+const INFO_FASCIA={
+  elementari:'🎒 <b>Elementari:</b> linguaggio semplice e tanti disegni: bilancia delle equazioni, blocchi algebrici, geometria con le figure. Le parole difficili vengono spiegate: niente è «troppo grande» per una mente curiosa.',
+  medie:'📐 <b>Medie:</b> algebra completa (polinomi, scomposizioni, equazioni di 1° e 2° grado, sistemi, disequazioni), geometria piana e solida, primi grafici. La bilancia e i blocchi restano a portata di mano.',
+  superiori:'🎓 <b>Superiori:</b> ambiente completo e professionale: in più limiti, derivate, integrali e matrici, notazioni avanzate e dimostrazioni formali.'
+};
+function applicaFascia(){
+  document.querySelectorAll('#fasciaBtns button').forEach(b=>b.classList.toggle('on',b.dataset.f===DB.fascia));
+  $('fasciaInfo').innerHTML=INFO_FASCIA[DB.fascia];
+  document.querySelectorAll('.fascia-el').forEach(e=>e.classList.toggle('hidden',DB.fascia==='superiori'));
+  document.querySelectorAll('#tipoProblema option[data-sup]').forEach(o=>{ o.disabled=(DB.fascia!=='superiori'); });
+  if(DB.fascia!=='superiori'&&['derivata','integrale','limite','matrice'].includes($('tipoProblema').value))$('tipoProblema').value='espressione';
+  costruisciCampiLab();
+}
+document.querySelectorAll('#fasciaBtns button').forEach(b=>b.addEventListener('click',()=>{ DB.fascia=b.dataset.f; salvaDB(); applicaFascia(); }));
+
+/* ================= TASTIERA MATEMATICA ================= */
+let ultimoCampo=null;
+document.addEventListener('focusin',e=>{ if(e.target.matches('input.expr,textarea,input[type=text]'))ultimoCampo=e.target });
+const SIMBOLI=['x','^','√','(',')','+','−','·','/','=','<','>','π','²','³','≤','≥','∞','sin(','cos(','ln(','|'];
+$('kbd').innerHTML=SIMBOLI.map(s=>'<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>').join('');
+document.querySelectorAll('#kbd button').forEach(b=>b.addEventListener('click',()=>{
+  const target=ultimoCampo||$('exprLab'); if(!target)return;
+  const s=b.dataset.s; const ins=s==='²'?'^2':s==='³'?'^3':s==='√'?'sqrt(':s==='·'?'*':s==='−'?'-':s;
+  const st=target.selectionStart||target.value.length, en=target.selectionEnd||target.value.length;
+  target.value=target.value.slice(0,st)+ins+target.value.slice(en);
+  target.focus(); target.selectionStart=target.selectionEnd=st+ins.length;
+}));
+
+/* ================= LABORATORIO: CAMPI E RISOLUZIONE ================= */
+const CAMPI_LAB={
+  espressione:{h:'<label>Espressione in x (es. (x+2)(x-3) oppure 2x^2+3x-5)</label><input class="expr" id="exprLab" value="(x+2)(x-3)">',hint:'espressione'},
+  scomponi:{h:'<label>Polinomio da scomporre (es. 2x^2-8 oppure x^3-6x^2+11x-6)</label><input class="expr" id="exprLab" value="x^2-5x+6">',hint:'scomposizione'},
+  eq1:{h:'<label>Equazione (es. 2x+3=11)</label><input class="expr" id="exprLab" value="3x-5=2x+7">',hint:'eq1'},
+  eq2:{h:'<label>Equazione di 2° grado (es. x^2-5x+6=0)</label><input class="expr" id="exprLab" value="x^2-5x+6=0"><label>Metodo</label><select id="metodoEq2"><option value="formula">Formula risolutiva</option><option value="completamento">Completamento del quadrato</option><option value="grafico">Via grafica (parabola)</option></select>',hint:'eq2'},
+  sistema:{h:'<label>Prima equazione (es. 2x+3y=12)</label><input class="expr" id="exprLab" value="2x+3y=12"><label>Seconda equazione</label><input class="expr" id="exprLab2" value="x-y=1">',hint:'sistema'},
+  diseq:{h:'<label>Disequazione (es. x^2-5x+6>0 oppure 2x-3<=7)</label><input class="expr" id="exprLab" value="x^2-5x+6>0">',hint:'diseq'},
+  derivata:{h:'<label>Funzione da derivare (es. x^3-2x oppure sin(x^2) oppure (x+1)/(x-1))</label><input class="expr" id="exprLab" value="x^3-2x">',hint:'derivata'},
+  integrale:{h:'<label>Polinomio da integrare (es. 3x^2-2x+5)</label><input class="expr" id="exprLab" value="3x^2-2x+5">',hint:'integrale'},
+  limite:{h:'<label>Funzione (es. (x^2-4)/(x-2))</label><input class="expr" id="exprLab" value="(x^2-4)/(x-2)"><label>x tende a (numero, inf o -inf)</label><input class="expr" id="exprLab2" value="2">',hint:'limite'},
+  matrice:{h:'<label>Matrice (righe separate da ; — es. 2 1 ; 1 3)</label><input class="expr" id="exprLab" value="2 1 ; 1 3"><label>Termini noti per risolvere il sistema (facoltativo, es. 5 6)</label><input class="expr" id="exprLab2" placeholder="lascia vuoto per il solo determinante">',hint:'matrice'}
+};
+function costruisciCampiLab(){ $('campiLab').innerHTML=CAMPI_LAB[$('tipoProblema').value].h; ultimoCampo=$('exprLab'); }
+$('tipoProblema').addEventListener('change',costruisciCampiLab);
+
+const INDIZI={
+  espressione:['Qual è l\'operazione che lega i termini? Guarda le parentesi: chi sta «dentro» si sviluppa per primo.','Sviluppa i prodotti uno alla volta: cosa ottieni moltiplicando il primo binomio?','Ora raccogli i termini simili: le x² con le x², le x con le x, i numeri con i numeri.'],
+  scomposizione:['Controlla prima se TUTTI i termini hanno un fattore comune: è il raccoglimento.','Prova a sostituire valori semplici (1, −1, 2, −2…): se il polinomio vale 0, hai trovato una radice (teorema del resto).','Guarda la forma: è una differenza di quadrati? Un trinomio speciale? Un quadrato di binomio?'],
+  eq1:['L\'equazione è una bilancia: il tuo scopo è lasciare la x da sola su un piatto.','Quali termini con la x stanno a destra? Portali a sinistra (cambiando segno).','Ora hai ax = b: per isolare x, dividi entrambi i membri per a.'],
+  eq2:['Porta tutto a sinistra e riconosci a, b, c.','Calcola Δ = b² − 4ac: il suo segno ti dice già quante soluzioni esistono.','Applica la formula x = (−b ± √Δ)/(2a): attento ai segni di −b!'],
+  sistema:['Scrivi entrambe le equazioni nella forma ax + by = c.','Con Cramer: calcola D = a₁b₂ − a₂b₁. È diverso da 0?','Per la x sostituisci i termini noti nella prima colonna del determinante; per la y nella seconda.'],
+  diseq:['Porta tutto a sinistra e trova prima gli zeri (risolvi l\'equazione associata).','Gli zeri dividono la retta in intervalli: in ciascuno il segno non cambia mai.','Per un trinomio: fuori dalle radici il segno è quello di a, dentro è opposto. Quali intervalli chiede il verso della disequazione?'],
+  derivata:['Spezza la funzione: è una somma? Un prodotto? Una composizione (funzione dentro funzione)?','Deriva un pezzo alla volta con la sua regola.','Se è composta, non dimenticare la regola della catena: deriva «fuori» e moltiplica per la derivata di «dentro».'],
+  integrale:['L\'integrale è la derivata al contrario: quale funzione, derivata, dà questo polinomio?','Per xⁿ l\'antiderivata è xⁿ⁺¹/(n+1): aumenta l\'esponente e dividi per il nuovo esponente.','Non dimenticare la costante + C: la derivata di una costante è 0, quindi non puoi sapere quale fosse.'],
+  limite:['Prova la sostituzione diretta: cosa ottieni?','Se viene 0/0, il punto «buca» numeratore e denominatore: fattorizza (x − x₀) e semplifica.','Per x → ∞ contano solo i termini di grado massimo: chi vince tra numeratore e denominatore?'],
+  matrice:['Il determinante 2×2 è: diagonale principale meno diagonale secondaria.','Per il 3×3 usa Sarrus: ripeti le prime due colonne a destra e somma le diagonali.','Se det ≠ 0, Cramer ti dà ogni incognita come rapporto di determinanti.'],
+  generico:['Fermati e guarda la forma del problema: che cosa ti sta chiedendo davvero?','Quale regola o teorema parla proprio di questa forma?','Prova con un caso più semplice (numeri piccoli) e osserva cosa succede.']
+};
+let livelloIndizio=0;
+$('btnAiutoLab').addEventListener('click',()=>{
+  const tipo=$('tipoProblema').value; const set=INDIZI[tipo]||INDIZI.generico;
+  const i=Math.min(livelloIndizio,set.length-1); livelloIndizio++;
+  $('aiutoLab').innerHTML='<div class="avviso" style="margin-top:10px">🤔 <b>Indizio '+(i+1)+' di '+set.length+':</b> '+esc(set[i])+(livelloIndizio>=set.length?' <i>(Ora prova tu: la soluzione non te la do, ma sei a un passo.)</i>':'')+'</div>';
+});
+
+$('btnRisolvi').addEventListener('click',()=>{
+  livelloIndizio=0; const tipo=$('tipoProblema').value; const out=$('outLab');
+  try{
+    let res,titolo;
+    const v1=()=>$('exprLab').value.trim(), v2=()=>($('exprLab2')?$('exprLab2').value.trim():'');
+    if(tipo==='espressione'){
+      const ast=parseExpr(v1()); const P=astToPoly(ast);
+      if(P){ const steps=[{m:v1(),w:'Sviluppiamo i prodotti e raccogliamo i termini simili.'},{m:'= '+P.toString(),w:'Forma normale: i termini sono ordinati per grado decrescente.'}];
+        res={steps,soluzione:P.toString()}; titolo='Espressione semplificata';
+      } else {
+        const punti=[-2,-1,0,1,2].map(x=>({x,y:evalAst(ast,x)}));
+        res={steps:[{m:v1(),w:'Non è un polinomio (compaiono funzioni o divisioni per x): il motore la valuta numericamente.'}],soluzione:'Valori: '+punti.map(p=>'f('+p.x+') = '+(isFinite(p.y)?p.y.toFixed(3).replace('.',','):'n.d.')).join(' · ')+' — disegnala nella scheda Grafici!'}; titolo='Valutazione numerica';
+      }
+    }
+    else if(tipo==='scomponi'){ const P=polyDaStringa(v1()); const r=scomponi(P); res=r; titolo='Scomposizione in fattori'; }
+    else if(tipo==='eq1'){ const rel=splitRel(v1()); const P=polyDaStringa(rel.lhs).sub(polyDaStringa(rel.rhs)); if(P.deg()>1)throw new Error('È di grado superiore al 1°: usa il tipo «Equazione di 2° grado»'); res=risolviEq1(P); titolo='Equazione di 1° grado'; }
+    else if(tipo==='eq2'){ const rel=splitRel(v1()); const P=polyDaStringa(rel.lhs).sub(polyDaStringa(rel.rhs)); if(P.deg()!==2)throw new Error('Il primo membro non è di 2° grado'); const met=$('metodoEq2').value; res=risolviEq2(P,met); titolo='Equazione di 2° grado — '+(met==='formula'?'formula risolutiva':met==='completamento'?'completamento del quadrato':'via grafica');
+      if(met==='grafico'){ setTimeout(()=>{ document.querySelector('#tabs [data-v="grafici"]').click(); $('funGraf').value=P.toString(); disegnaGrafico(); },50); }
+    }
+    else if(tipo==='sistema'){ res=risolviSistema(parseLineareXY(v1()),parseLineareXY(v2())); titolo='Sistema lineare 2×2'; }
+    else if(tipo==='diseq'){ const rel=splitRel(v1().replace(/≤/g,'<=').replace(/≥/g,'>=')); const P=polyDaStringa(rel.lhs).sub(polyDaStringa(rel.rhs)); res=risolviDiseq(P,rel.op); titolo='Disequazione'; }
+    else if(tipo==='derivata'){ const ast=parseExpr(v1()); const P=astToPoly(ast);
+      if(P){ const D=P.deriv(); res={steps:[{m:'f(x) = '+P.toString(),w:'È un polinomio: deriviamo termine a termine.'},{m:'f′(x) = '+D.toString(),w:'Regola della potenza: (xⁿ)′ = n·xⁿ⁻¹. La derivata di una costante è 0.'}],soluzione:'f′(x) = '+D.toString()}; }
+      else { const d=semplifica(derivAst(ast)); res={steps:[{m:'f(x) = '+astStr(ast),w:nomeRegola(ast)},{m:'f′(x) = '+astStr(d),w:'Applichiamo la regola pezzo per pezzo e semplifichiamo il risultato.'}],soluzione:'f′(x) = '+astStr(d)}; }
+      titolo='Derivata';
+    }
+    else if(tipo==='integrale'){ const P=polyDaStringa(v1()); const I=P.integr(); res={steps:[{m:'∫ ('+P.toString()+') dx',w:'Cerchiamo una primitiva: la funzione che, derivata, restituisce il polinomio.'},{m:'= '+I.toString()+' + C',w:'Regola inversa della potenza: ∫xⁿ dx = xⁿ⁺¹/(n+1). Il + C ricorda che ogni costante ha derivata nulla.'}],soluzione:'∫ = '+I.toString()+' + C'}; titolo='Integrale indefinito'; }
+    else if(tipo==='limite'){ res=risolviLimite(v1(),v2()); titolo='Limite'; }
+    else if(tipo==='matrice'){ const M=parseMatrice(v1()); const steps=[{m:'Matrice '+M.length+'×'+M.length,w:'Leggiamo la matrice riga per riga.'}];
+      if(M.length===2)steps.push({m:'det = a·d − b·c = ('+M[0][0].toString()+')·('+M[1][1].toString()+') − ('+M[0][1].toString()+')·('+M[1][0].toString()+') = '+detMat(M).toString(),w:'Regola del 2×2: prodotto della diagonale principale meno prodotto della secondaria.'});
+      else steps.push({m:'det (Sarrus) = '+detMat(M).toString(),w:'Regola di Sarrus: si ripetono le prime due colonne e si sommano le diagonali discendenti meno le ascendenti.'});
+      if(v2()){ const term=v2().split(/[\s,]+/).filter(Boolean).map(fracDaStringa); if(term.length!==M.length)throw new Error('I termini noti devono essere '+M.length); const r=risolviMatriceSistema(M,term); res={steps:steps.concat(r.steps),soluzione:r.soluzione}; }
+      else res={steps,soluzione:'det(A) = '+detMat(M).toString()+(detMat(M).isZero()?' (matrice singolare: il sistema associato non ha un\'unica soluzione)':'')};
+      titolo='Matrici'+(v2()?' e sistema':' — determinante');
+    }
+    mostraSvolgimento(out,titolo,res);
+    registra('laboratorio',titolo);
+  }catch(e){ out.innerHTML='<div class="errore">⚠️ '+esc(e.message)+'</div>'; }
+});
+
+/* ================= BILANCIA ================= */
+$('btnBilancia').addEventListener('click',()=>{
+  const out=$('outBilancia');
+  try{
+    const rel=splitRel($('eqBilancia').value);
+    const L=polyDaStringa(rel.lhs), R=polyDaStringa(rel.rhs);
+    function piatto(P,lat){
+      const a=P.coef(1).n,b=P.coef(0).n; let s='';
+      for(let i=0;i<Math.abs(a);i++)s+='<g><rect x="'+(20+i*34)+'" y="52" width="30" height="24" rx="4" fill="#1f4e79"/><text x="'+(35+i*34)+'" y="69" fill="#fff" font-size="14" text-anchor="middle">x</text></g>';
+      for(let i=0;i<Math.abs(b);i++)s+='<circle cx="'+(30+Math.abs(a)*34+i*22)+'" cy="64" r="9" fill="#e0a800"/>';
+      if(a<0||b<0)s+='<text x="30" y="40" fill="#b03a2e" font-size="12">termini negativi: si portano dall\'altra parte</text>';
+      return s;
+    }
+    const P=L.sub(R); const ris=risolviEq1(P);
+    out.innerHTML='<svg viewBox="0 0 400 130" style="width:100%;max-width:480px;background:#f4f8fc;border-radius:10px">'+
+      '<line x1="200" y1="15" x2="200" y2="95" stroke="#0d2342" stroke-width="3"/><line x1="60" y1="30" x2="340" y2="30" stroke="#0d2342" stroke-width="3"/>'+
+      '<g transform="translate(35,0)">'+piatto(L,'s')+'<line x1="10" y1="80" x2="160" y2="80" stroke="#0d2342" stroke-width="3"/></g>'+
+      '<g transform="translate(215,0)">'+piatto(R,'d')+'<line x1="10" y1="80" x2="160" y2="80" stroke="#0d2342" stroke-width="3"/></g>'+
+      '<text x="115" y="115" font-size="13" text-anchor="middle">'+esc(rel.lhs)+'</text><text x="295" y="115" font-size="13" text-anchor="middle">'+esc(rel.rhs)+'</text></svg>'+
+      passiHTML(ris.steps)+'<div class="risultato">✅ '+esc(ris.soluzione)+'</div>';
+  }catch(e){ out.innerHTML='<div class="errore">⚠️ '+esc(e.message)+' Per la bilancia usa equazioni semplici con coefficienti interi piccoli.</div>'; }
+});
+
+/* ================= BLOCCHI ALGEBRICI ================= */
+function disegnaBlocchi(){
+  const a=parseFloat($('blA').value), b=parseFloat($('blB').value);
+  $('blAVal').textContent=a; $('blBVal').textContent=b;
+  const u=26, W=(a+b)*u;
+  const svg='<svg viewBox="0 0 '+(W+70)+' '+(W+50)+'" style="width:100%;max-width:420px;background:#f4f8fc;border-radius:10px">'+
+    '<rect x="30" y="10" width="'+(a*u)+'" height="'+(a*u)+'" fill="#1f4e79"/><text x="'+(30+a*u/2)+'" y="'+(10+a*u/2)+'" fill="#fff" text-anchor="middle" font-size="15">a²</text>'+
+    '<rect x="'+(30+a*u)+'" y="10" width="'+(b*u)+'" height="'+(a*u)+'" fill="#e0a800"/><text x="'+(30+a*u+b*u/2)+'" y="'+(10+a*u/2)+'" text-anchor="middle" font-size="14">a·b</text>'+
+    '<rect x="30" y="'+(10+a*u)+'" width="'+(a*u)+'" height="'+(b*u)+'" fill="#e0a800"/><text x="'+(30+a*u/2)+'" y="'+(10+a*u+b*u/2)+'" text-anchor="middle" font-size="14">a·b</text>'+
+    '<rect x="'+(30+a*u)+'" y="'+(10+a*u)+'" width="'+(b*u)+'" height="'+(b*u)+'" fill="#0e7a6d"/><text x="'+(30+a*u+b*u/2)+'" y="'+(10+a*u+b*u/2)+'" fill="#fff" text-anchor="middle" font-size="14">b²</text>'+
+    '<text x="'+(30+W/2)+'" y="'+(W+38)+'" text-anchor="middle" font-size="14">lato = a + b</text></svg>';
+  const tot=(a+b)*(a+b);
+  $('outBlocchi').innerHTML=svg+'<p>Con a = '+a+' e b = '+b+': (a+b)² = <b>'+tot+'</b> &nbsp;·&nbsp; a² + 2ab + b² = '+a*a+' + '+(2*a*b)+' + '+b*b+' = <b>'+tot+'</b> ✓ &nbsp;·&nbsp; a² + b² da solo farebbe solo '+(a*a+b*b)+': mancherebbero i due rettangoli!</p>';
+}
+$('blA').addEventListener('input',disegnaBlocchi); $('blB').addEventListener('input',disegnaBlocchi);
+
+/* ================= GRAFICI ================= */
+function creaPlotter(cv){
+  return {cv,ctx:cv.getContext('2d'),cx:0,cy:0,scala:34};
+}
+function disegnaAssi(P){
+  const {ctx,cv}=P, W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#dbe4ee'; ctx.lineWidth=1; ctx.beginPath();
+  for(let gx=P.cx%P.scala; gx<W; gx+=P.scala){ ctx.moveTo(gx,0); ctx.lineTo(gx,H); }
+  for(let gy=P.cy%P.scala; gy<H; gy+=P.scala){ ctx.moveTo(0,gy); ctx.lineTo(W,gy); }
+  ctx.stroke();
+  ctx.strokeStyle='#39506b'; ctx.lineWidth=1.6; ctx.beginPath();
+  ctx.moveTo(0,P.cy); ctx.lineTo(W,P.cy); ctx.moveTo(P.cx,0); ctx.lineTo(P.cx,H); ctx.stroke();
+  ctx.fillStyle='#39506b'; ctx.font='11px system-ui';
+  for(let x=Math.round(-P.cx/P.scala); x*P.scala+P.cx<W; x++){ if(x===0)continue; const px=P.cx+x*P.scala; ctx.fillText(String(x),px-4,P.cy+14); }
+  for(let y=Math.round(-P.cy/P.scala); y*P.scala+P.cy<H; y++){ if(y===0)continue; const py=P.cy+y*P.scala; ctx.fillText(String(-y),P.cx+5,py+4); }
+}
+function tracciaFunzione(P,fn,colore,larg){
+  const {ctx,cv}=P; ctx.strokeStyle=colore; ctx.lineWidth=larg||2.2; ctx.beginPath(); let pen=false;
+  for(let px=0;px<=cv.width;px+=2){
+    const x=(px-P.cx)/P.scala; const y=fn(x);
+    if(!isFinite(y)||Math.abs(y)>1e7){ pen=false; continue }
+    const py=P.cy-y*P.scala; if(py<-300||py>cv.height+300){ pen=false; continue }
+    if(!pen){ ctx.moveTo(px,py); pen=true } else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+}
+function puntoGraf(P,x,y,colore,etichetta){
+  const {ctx}=P; const px=P.cx+x*P.scala, py=P.cy-y*P.scala;
+  ctx.fillStyle=colore; ctx.beginPath(); ctx.arc(px,py,4.5,0,7); ctx.fill();
+  if(etichetta){ ctx.font='bold 12px system-ui'; ctx.fillText(etichetta,px+8,py-8); }
+}
+const plot1=creaPlotter($('cvGraf')), plot2=creaPlotter($('cvPar'));
+function abilitaPan(P,redraw){
+  let drag=null;
+  P.cv.addEventListener('pointerdown',e=>{ drag={x:e.offsetX,y:e.offsetY,cx:P.cx,cy:P.cy}; P.cv.setPointerCapture(e.pointerId); });
+  P.cv.addEventListener('pointermove',e=>{ if(!drag)return; P.cx=drag.cx+(e.offsetX-drag.x); P.cy=drag.cy+(e.offsetY-drag.y); redraw(); });
+  P.cv.addEventListener('pointerup',()=>drag=null);
+  P.cv.addEventListener('wheel',e=>{ e.preventDefault(); P.scala=Math.min(140,Math.max(8,P.scala*(e.deltaY<0?1.12:0.89))); redraw(); },{passive:false});
+}
+function disegnaGrafico(){
+  disegnaAssi(plot1);
+  let info='';
+  try{
+    const ast=parseExpr($('funGraf').value);
+    tracciaFunzione(plot1,x=>evalAst(ast,x),'#1f4e79',2.4);
+    const P=astToPoly(ast);
+    if(P&&P.deg()===2){
+      const a=P.coef(2),b=P.coef(1); const xv=b.neg().div(a.mul(new Frac(2))); const yv=P.evalF(xv);
+      puntoGraf(plot1,xv.val(),yv.val(),'#c98a12','V ('+xv.toMix()+', '+yv.toMix()+')');
+      const R=radiciQuad(a,b,P.coef(0));
+      if(R.num)R.num.forEach(r=>puntoGraf(plot1,r,0,'#b03a2e','x = '+(Math.abs(r-Math.round(r))<1e-9?Math.round(r):r.toFixed(2).replace('.',','))));
+      info='Parabola: vertice V = ('+xv.toMix()+', '+yv.toMix()+'). '+(R.tipo==='nessuna'?'Non incontra l\'asse x (Δ<0).':R.tipo==='doppia'?'Tangente all\'asse x in x = '+R.r1.toMix()+'.':'Intersezioni con l\'asse x: '+R.num.map(r=>r.toFixed(3).replace('.',',')).join(' e ')+'.');
+    } else if(P&&P.deg()===1){ info='Retta: pendenza m = '+P.coef(1).toString()+', intercetta q = '+P.coef(0).toString()+'. Zero in x = '+P.coef(0).neg().div(P.coef(1)).toMix()+'.'; }
+  }catch(e){ info='⚠️ '+e.message }
+  $('infoGraf').textContent=info;
+}
+$('btnGraf').addEventListener('click',disegnaGrafico);
+$('btnZoomIn').addEventListener('click',()=>{ plot1.scala=Math.min(140,plot1.scala*1.25); disegnaGrafico(); });
+$('btnZoomOut').addEventListener('click',()=>{ plot1.scala=Math.max(8,plot1.scala*0.8); disegnaGrafico(); });
+$('btnCentro').addEventListener('click',()=>{ plot1.cx=plot1.cv.width/2; plot1.cy=plot1.cv.height/2; plot1.scala=34; disegnaGrafico(); });
+plot1.cx=plot1.cv.width/2; plot1.cy=plot1.cv.height/2; plot2.cx=plot2.cv.width/2; plot2.cy=plot2.cv.height/2;
+abilitaPan(plot1,disegnaGrafico); abilitaPan(plot2,disegnaParRet);
+function disegnaParRet(){
+  const a=parseFloat($('pa').value),b=parseFloat($('pb').value),c=parseFloat($('pc').value);
+  const m=parseFloat($('rm').value),q=parseFloat($('rq').value);
+  $('paVal').textContent=a; $('pbVal').textContent=b; $('pcVal').textContent=c; $('rmVal').textContent=m; $('rqVal').textContent=q;
+  disegnaAssi(plot2);
+  tracciaFunzione(plot2,x=>a*x*x+b*x+c,'#1f4e79',2.4);
+  tracciaFunzione(plot2,x=>m*x+q,'#b03a2e',2);
+  if(a!==0){ const xv=-b/(2*a), yv=a*xv*xv+b*xv+c; puntoGraf(plot2,xv,yv,'#c98a12','V'); $('infoPar').innerHTML='Vertice: ('+xv.toFixed(2).replace('.',',')+', '+yv.toFixed(2).replace('.',',')+') · concavità '+(a>0?'verso l\'alto ∪':'verso il basso ∩')+' · Δ = '+(b*b-4*a*c); }
+  $('infoRet').innerHTML='m = '+m+' ('+(m>0?'crescente':m<0?'decrescente':'orizzontale')+') · passa per (0, '+q+')';
+}
+['pa','pb','pc','rm','rq'].forEach(id=>$(id).addEventListener('input',disegnaParRet));
+</script>
+
+<script>
+/* ================= GEOMETRIA ================= */
+const fmtN=v=>{ if(!isFinite(v))return 'n.d.'; if(Math.abs(v-Math.round(v))<1e-9)return String(Math.round(v)); return v.toFixed(3).replace('.',',').replace(/0+$/,'').replace(/,$/,'') };
+const SVG_TRI='<svg viewBox="0 0 220 170" style="width:100%;max-width:320px;background:#f4f8fc;border-radius:10px"><polygon points="30,140 190,140 30,30" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><rect x="30" y="124" width="16" height="16" fill="none" stroke="#b03a2e" stroke-width="2"/><text x="100" y="158" font-size="13">b (base)</text><text x="8" y="90" font-size="13">a</text><text x="120" y="80" font-size="13">c (ipotenusa)</text></svg>';
+const SVG_CER='<svg viewBox="0 0 200 200" style="width:100%;max-width:260px;background:#f4f8fc;border-radius:10px"><circle cx="100" cy="100" r="70" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><line x1="100" y1="100" x2="170" y2="100" stroke="#b03a2e" stroke-width="2"/><text x="128" y="92" font-size="13">r</text><circle cx="100" cy="100" r="3" fill="#0d2342"/></svg>';
+const GEO=[
+ {id:'pitagora',nome:'🔺 Teorema di Pitagora (e inverso)',campi:[{id:'a',l:'Cateto a',v:'3'},{id:'b',l:'Cateto b',v:'4'},{id:'c',l:'Ipotenusa c (lascia vuoto un campo per calcolarlo)',v:''}],
+  fig:()=>SVG_TRI,
+  run:d=>{ const A=parseFloat(d.a),B=parseFloat(d.b),C=parseFloat(d.c); const steps=[];
+    if(isNaN(C)&&!isNaN(A)&&!isNaN(B)){ const c=Math.sqrt(A*A+B*B); steps.push({m:'c² = a² + b² = '+A+'² + '+B+'² = '+(A*A+B*B),w:'Pitagora: il quadrato costruito sull\'ipotenusa è la somma dei quadrati sui cateti.'}); steps.push({m:'c = √'+(A*A+B*B)+' = '+fmtN(c),w:'Estraiamo la radice: le lunghezze sono positive.'}); return{steps,soluzione:'Ipotenusa c = '+fmtN(c)} }
+    if(isNaN(A)&&!isNaN(B)&&!isNaN(C)){ const a=Math.sqrt(C*C-B*B); steps.push({m:'a² = c² − b² = '+(C*C-B*B),w:'Pitagora inverso: il quadrato su un cateto è la differenza tra quadrato dell\'ipotenusa e quadrato dell\'altro cateto.'}); steps.push({m:'a = '+fmtN(a),w:'Radice quadrata del risultato.'}); return{steps,soluzione:'Cateto a = '+fmtN(a)} }
+    if(isNaN(B)&&!isNaN(A)&&!isNaN(C)){ const b=Math.sqrt(C*C-A*A); steps.push({m:'b² = c² − a² = '+(C*C-A*A),w:'Come per l\'altro cateto: differenza dei quadrati.'}); steps.push({m:'b = '+fmtN(b),w:'Radice quadrata del risultato.'}); return{steps,soluzione:'Cateto b = '+fmtN(b)} }
+    if(!isNaN(A)&&!isNaN(B)&&!isNaN(C)){ const ok=Math.abs(A*A+B*B-C*C)<1e-6; return{steps:[{m:'a² + b² = '+(A*A+B*B)+' ; c² = '+(C*C),w:'Verifica di Pitagora: confronto i due membri.'}],soluzione:ok?'✅ Sì: è un triangolo rettangolo':'❌ No: con questi lati NON è rettangolo'} }
+    throw new Error('Inserisci due lati per calcolare il terzo, oppure tutti e tre per la verifica'); }},
+ {id:'triangolo',nome:'🔻 Triangolo: area e perimetro',campi:[{id:'base',l:'Base',v:'10'},{id:'h',l:'Altezza relativa alla base',v:'6'},{id:'l2',l:'Secondo lato',v:'8'},{id:'l3',l:'Terzo lato',v:'7'}],
+  fig:()=>'<svg viewBox="0 0 220 170" style="width:100%;max-width:320px;background:#f4f8fc;border-radius:10px"><polygon points="30,140 190,140 90,30" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><line x1="90" y1="30" x2="90" y2="140" stroke="#b03a2e" stroke-width="2" stroke-dasharray="4"/><text x="100" y="158" font-size="13">base</text><text x="95" y="90" font-size="13">h</text></svg>',
+  run:d=>{ const b=parseFloat(d.base),h=parseFloat(d.h),l2=parseFloat(d.l2),l3=parseFloat(d.l3);
+    return{steps:[{m:'Area = (base · altezza) / 2 = ('+b+' · '+h+') / 2 = '+fmtN(b*h/2),w:'Il triangolo è metà di un parallelogramma con stessa base e altezza: ecco il «diviso 2».'},{m:'Perimetro = '+b+' + '+l2+' + '+l3+' = '+fmtN(b+l2+l3),w:'Somma dei tre lati.'}],soluzione:'Area = '+fmtN(b*h/2)+' · Perimetro = '+fmtN(b+l2+l3)} }},
+ {id:'notevoli',nome:'📐 Triangoli notevoli 30°-60°-90° e 45°-45°-90°',campi:[{id:'tipo',l:'Tipo: scrivi 3060 oppure 4545',v:'3060'},{id:'dato',l:'Misura nota: per 3060 il cateto minore (opposto ai 30°); per 4545 il cateto',v:'5'}],
+  fig:()=>SVG_TRI,
+  run:d=>{ const v=parseFloat(d.dato);
+    if(String(d.tipo).trim()==='4545'){ const ip=v*Math.SQRT2; return{steps:[{m:'È metà di un quadrato: i cateti sono uguali e l\'ipotenusa è la diagonale.',w:'La diagonale di un quadrato di lato v è v·√2 (Pitagora!).'},{m:'Ipotenusa = '+v+'·√2 = '+fmtN(ip),w:'Risultato esatto: '+v+'√2.'}],soluzione:'Cateti = '+v+' · Ipotenusa = '+v+'√2 ≈ '+fmtN(ip)} }
+    const ip=2*v, mag=v*Math.sqrt(3);
+    return{steps:[{m:'Nel 30-60-90 l\'ipotenusa è il doppio del cateto minore: '+2*v,w:'È metà di un triangolo equilatero: il cateto minore è metà del lato.'},{m:'Cateto maggiore = cateto minore · √3 = '+fmtN(mag),w:'Si ricava con Pitagora: √((2v)² − v²) = v√3.'}],soluzione:'Cateto minore = '+v+' · Ipotenusa = '+ip+' · Cateto maggiore = '+v+'√3 ≈ '+fmtN(mag)} }},
+ {id:'cerchio',nome:'⭕ Cerchio, circonferenza e settore',campi:[{id:'r',l:'Raggio r',v:'5'},{id:'ang',l:'Angolo del settore (gradi, facoltativo)',v:'90'}],
+  fig:()=>SVG_CER,
+  run:d=>{ const r=parseFloat(d.r),ang=parseFloat(d.ang); const steps=[{m:'Circonferenza = 2πr = 2π·'+r+' = '+fmtN(2*Math.PI*r),w:'π è il rapporto tra circonferenza e diametro: vale per ogni cerchio dell\'universo.'},{m:'Area = πr² = π·'+(r*r)+' = '+fmtN(Math.PI*r*r),w:'L\'area cresce col quadrato del raggio: se raddoppi r, l\'area quadruplica.'}];
+    if(!isNaN(ang))steps.push({m:'Settore di '+ang+'°: area = ('+ang+'/360) · πr² = '+fmtN(ang/360*Math.PI*r*r)+' ; arco = ('+ang+'/360) · 2πr = '+fmtN(ang/360*2*Math.PI*r),w:'Il settore è una «fetta» proporzionale all\'angolo: '+ang+'° su 360°.'});
+    return{steps,soluzione:'C = '+fmtN(2*Math.PI*r)+' · A = '+fmtN(Math.PI*r*r)+(isNaN(ang)?'':' · Settore = '+fmtN(ang/360*Math.PI*r*r))} }},
+ {id:'poligono',nome:'⬠ Poligoni regolari',campi:[{id:'n',l:'Numero di lati n',v:'6'},{id:'l',l:'Lato',v:'4'}],
+  fig:()=>'<svg viewBox="0 0 200 200" style="width:100%;max-width:260px;background:#f4f8fc;border-radius:10px"><polygon points="100,25 165,72 140,148 60,148 35,72" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><line x1="100" y1="100" x2="100" y2="148" stroke="#b03a2e" stroke-width="2"/><text x="106" y="128" font-size="12">apotema</text></svg>',
+  run:d=>{ const n=parseInt(d.n),l=parseFloat(d.l); const ap=l/(2*Math.tan(Math.PI/n)); const per=n*l; const area=per*ap/2;
+    return{steps:[{m:'Perimetro = n · lato = '+n+' · '+l+' = '+per,w:'Tutti i lati sono uguali.'},{m:'Apotema = lato / (2 · tan(180°/n)) = '+fmtN(ap),w:'L\'apotema è l\'altezza di uno degli n triangoli isosceli che compongono il poligono.'},{m:'Area = (Perimetro · apotema) / 2 = '+fmtN(area),w:'Somma delle aree degli n triangoli: n · (lato·apotema/2), che si riscrive così.'}],soluzione:'Perimetro = '+per+' · Apotema ≈ '+fmtN(ap)+' · Area ≈ '+fmtN(area)} }},
+ {id:'euclide',nome:'📏 Teoremi di Euclide',campi:[{id:'teo',l:'Teorema: scrivi 1 (cateto) oppure 2 (altezza)',v:'1'},{id:'p1',l:'Proiezione del cateto / prima proiezione',v:'4'},{id:'p2',l:'Ipotenusa (teo 1) / seconda proiezione (teo 2)',v:'9'}],
+  fig:()=>SVG_TRI,
+  run:d=>{ const p1=parseFloat(d.p1),p2=parseFloat(d.p2);
+    if(String(d.teo).trim()==='2'){ const h=Math.sqrt(p1*p2); return{steps:[{m:'h² = p₁ · p₂ = '+p1+' · '+p2+' = '+(p1*p2),w:'Secondo teorema di Euclide: il quadrato sull\'altezza relativa all\'ipotenusa è il prodotto delle proiezioni dei cateti.'},{m:'h = √'+(p1*p2)+' = '+fmtN(h),w:'L\'altezza è la media geometrica delle due proiezioni.'}],soluzione:'Altezza h = '+fmtN(h)} }
+    const cat=Math.sqrt(p1*p2); return{steps:[{m:'cateto² = proiezione · ipotenusa = '+p1+' · '+p2+' = '+(p1*p2),w:'Primo teorema di Euclide: il quadrato su un cateto è il rettangolo tra la sua proiezione e l\'intera ipotenusa.'},{m:'cateto = √'+(p1*p2)+' = '+fmtN(cat),w:'Estraiamo la radice.'}],soluzione:'Cateto = '+fmtN(cat)} }},
+ {id:'simil',nome:'🔍 Similitudini',campi:[{id:'k',l:'Rapporto di similitudine k (figura2 = k · figura1)',v:'2'},{id:'mis',l:'Misura nella figura 1 (lunghezza o area)',v:'5'},{id:'tipo',l:'Tipo di misura: scrivi lunghezza oppure area',v:'lunghezza'}],
+  fig:()=>'<svg viewBox="0 0 240 160" style="width:100%;max-width:320px;background:#f4f8fc;border-radius:10px"><polygon points="30,120 90,120 30,50" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><polygon points="120,140 230,140 120,10" fill="#fdf0d5" stroke="#c98a12" stroke-width="2"/></svg>',
+  run:d=>{ const k=parseFloat(d.k),m=parseFloat(d.mis); const area=String(d.tipo).toLowerCase().startsWith('a');
+    if(area)return{steps:[{m:'Le aree crescono col QUADRATO del rapporto: k² = '+(k*k),w:'Ingandire le lunghezze di k ingrandisce le superfici di k²: è il motivo per cui le mappe «mentono» sulle aree se non si sta attenti.'},{m:'Area₂ = '+m+' · '+(k*k)+' = '+fmtN(m*k*k),w:'Moltiplichiamo.'}],soluzione:'Area nella figura 2 = '+fmtN(m*k*k)};
+    return{steps:[{m:'Le lunghezze si moltiplicano per k: '+m+' · '+k+' = '+fmtN(m*k),w:'In figure simili, ogni lunghezza corrispondente sta nello stesso rapporto.'}],soluzione:'Lunghezza nella figura 2 = '+fmtN(m*k)} }},
+ {id:'coord',nome:'🧭 Geometria analitica: due punti',campi:[{id:'x1',l:'x₁',v:'1'},{id:'y1',l:'y₁',v:'2'},{id:'x2',l:'x₂',v:'4'},{id:'y2',l:'y₂',v:'6'}],
+  fig:()=>'<svg viewBox="0 0 220 170" style="width:100%;max-width:320px;background:#f4f8fc;border-radius:10px"><line x1="20" y1="150" x2="210" y2="150" stroke="#39506b"/><line x1="20" y1="150" x2="20" y2="10" stroke="#39506b"/><line x1="45" y1="128" x2="145" y2="48" stroke="#1f4e79" stroke-width="2"/><circle cx="45" cy="128" r="4" fill="#b03a2e"/><circle cx="145" cy="48" r="4" fill="#b03a2e"/><text x="30" y="120" font-size="12">A</text><text x="150" y="45" font-size="12">B</text></svg>',
+  run:d=>{ const x1=parseFloat(d.x1),y1=parseFloat(d.y1),x2=parseFloat(d.x2),y2=parseFloat(d.y2);
+    const dist=Math.hypot(x2-x1,y2-y1), mx=(x1+x2)/2,my=(y1+y2)/2;
+    const steps=[{m:'Distanza AB = √((x₂−x₁)² + (y₂−y₁)²) = √(('+ (x2-x1) +')² + ('+(y2-y1)+')²) = '+fmtN(dist),w:'La distanza tra due punti è Pitagora travestito: differenze sulle x e sulle y sono i cateti.'},{m:'Punto medio M = (('+x1+'+'+x2+')/2, ('+y1+'+'+y2+')/2) = ('+fmtN(mx)+', '+fmtN(my)+')',w:'Media aritmetica delle coordinate.'}];
+    if(x1!==x2){ const m=(y2-y1)/(x2-x1), q=y1-m*x1; steps.push({m:'Retta per A e B: m = (y₂−y₁)/(x₂−x₁) = '+fmtN(m)+' ; y = '+fmtN(m)+'x '+(q<0?'− '+fmtN(-q):'+ '+fmtN(q)),w:'La pendenza m dice di quanto sale y quando x cresce di 1; q si ricava imponendo il passaggio per A.'}); return{steps,soluzione:'AB = '+fmtN(dist)+' · M = ('+fmtN(mx)+', '+fmtN(my)+') · retta: y = '+fmtN(m)+'x '+(q<0?'− '+fmtN(-q):'+ '+fmtN(q))} }
+    steps.push({m:'Retta verticale: x = '+x1,w:'I due punti hanno la stessa x: la retta è parallela all\'asse y e non si scrive come y = mx+q.'});
+    return{steps,soluzione:'AB = '+fmtN(dist)+' · M = ('+fmtN(mx)+', '+fmtN(my)+') · retta: x = '+x1} }},
+ {id:'cubo',nome:'🧊 Cubo',campi:[{id:'l',l:'Spigolo',v:'3'}],fig:()=>solidoSVG('cubo'),
+  run:d=>{ const l=parseFloat(d.l); return{steps:[{m:'Volume = l³ = '+fmtN(l**3),w:'Tre dimensioni uguali moltiplicate tra loro.'},{m:'Superficie totale = 6 · l² = '+fmtN(6*l*l),w:'Sei facce quadrate identiche.'}],soluzione:'V = '+fmtN(l**3)+' · S = '+fmtN(6*l*l)} }},
+ {id:'parallelepipedo',nome:'🧱 Parallelepipedo',campi:[{id:'a',l:'Lunghezza a',v:'5'},{id:'b',l:'Larghezza b',v:'3'},{id:'c',l:'Altezza c',v:'2'}],fig:()=>solidoSVG('par'),
+  run:d=>{ const a=parseFloat(d.a),b=parseFloat(d.b),c=parseFloat(d.c); return{steps:[{m:'Volume = a · b · c = '+fmtN(a*b*c),w:'Base per altezza, come contare i cubetti unitari in fila, in colonna e in pila.'},{m:'Superficie = 2(ab + ac + bc) = '+fmtN(2*(a*b+a*c+b*c)),w:'Tre coppie di facce uguali a due a due.'}],soluzione:'V = '+fmtN(a*b*c)+' · S = '+fmtN(2*(a*b+a*c+b*c))} }},
+ {id:'cilindro',nome:'🥫 Cilindro',campi:[{id:'r',l:'Raggio r',v:'3'},{id:'h',l:'Altezza h',v:'7'}],fig:()=>solidoSVG('cil'),
+  run:d=>{ const r=parseFloat(d.r),h=parseFloat(d.h); const V=Math.PI*r*r*h, Sl=2*Math.PI*r*h, St=Sl+2*Math.PI*r*r;
+    return{steps:[{m:'Volume = πr² · h = '+fmtN(V),w:'Area del cerchio di base «estrusa» per l\'altezza.'},{m:'Superficie laterale = 2πr · h = '+fmtN(Sl),w:'Srotolando il cilindro ottieni un rettangolo: base = circonferenza, altezza = h.'},{m:'Superficie totale = laterale + 2 basi = '+fmtN(St),w:'Aggiungiamo i due cerchi.'}],soluzione:'V ≈ '+fmtN(V)+' · S totale ≈ '+fmtN(St)} }},
+ {id:'cono',nome:'🍦 Cono',campi:[{id:'r',l:'Raggio r',v:'3'},{id:'h',l:'Altezza h',v:'4'}],fig:()=>solidoSVG('cono'),
+  run:d=>{ const r=parseFloat(d.r),h=parseFloat(d.h); const ap=Math.hypot(r,h); const V=Math.PI*r*r*h/3, Sl=Math.PI*r*ap, St=Sl+Math.PI*r*r;
+    return{steps:[{m:'Apotema a = √(r² + h²) = √25 = '+fmtN(ap),w:'Pitagora tra raggio e altezza: nel cono si nasconde un triangolo rettangolo.'},{m:'Volume = (πr² · h)/3 = '+fmtN(V),w:'Il cono è esattamente un terzo del cilindro con stessa base e altezza.'},{m:'Superficie laterale = π · r · a = '+fmtN(Sl),w:'Srotolando il cono ottieni un settore circolare di raggio a.'}],soluzione:'Apotema = '+fmtN(ap)+' · V ≈ '+fmtN(V)+' · S totale ≈ '+fmtN(St)} }},
+ {id:'sfera',nome:'🔮 Sfera',campi:[{id:'r',l:'Raggio r',v:'3'}],fig:()=>SVG_CER,
+  run:d=>{ const r=parseFloat(d.r); return{steps:[{m:'Volume = (4/3)πr³ = '+fmtN(4/3*Math.PI*r**3),w:'Archimede ne era orgogliosissimo: la sfera è i 2/3 del cilindro che la contiene.'},{m:'Superficie = 4πr² = '+fmtN(4*Math.PI*r*r),w:'Quattro cerchi massimi.'}],soluzione:'V ≈ '+fmtN(4/3*Math.PI*r**3)+' · S ≈ '+fmtN(4*Math.PI*r*r)} }}
+];
+function solidoSVG(tipo){
+  const base='<svg viewBox="0 0 200 170" style="width:100%;max-width:280px;background:#f4f8fc;border-radius:10px">';
+  if(tipo==='cil')return base+'<ellipse cx="100" cy="35" rx="55" ry="14" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><path d="M45 35 v95 a55 14 0 0 0 110 0 v-95" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/></svg>';
+  if(tipo==='cono')return base+'<polygon points="100,15 45,140 155,140" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><ellipse cx="100" cy="140" rx="55" ry="12" fill="none" stroke="#1f4e79" stroke-width="2"/></svg>';
+  if(tipo==='par')return base+'<polygon points="45,60 135,60 155,95 65,95" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><polygon points="65,95 155,95 155,145 65,145" fill="#bcd6f5" stroke="#1f4e79" stroke-width="2"/><polygon points="135,60 155,95 155,145 135,110" fill="#8fb8ea" stroke="#1f4e79" stroke-width="2"/><polygon points="45,60 65,95 65,145 45,110" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/></svg>';
+  return base+'<polygon points="55,45 125,45 145,70 75,70" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/><polygon points="75,70 145,70 145,140 75,140" fill="#bcd6f5" stroke="#1f4e79" stroke-width="2"/><polygon points="125,45 145,70 145,140 125,115" fill="#8fb8ea" stroke="#1f4e79" stroke-width="2"/><polygon points="55,45 75,70 75,140 55,115" fill="#dcebfb" stroke="#1f4e79" stroke-width="2"/></svg>';
+}
+function costruisciGeo(){
+  $('tipoGeo').innerHTML=GEO.map((g,i)=>'<option value="'+i+'">'+esc(g.nome)+'</option>').join('');
+  costruisciCampiGeo();
+}
+function costruisciCampiGeo(){
+  const g=GEO[parseInt($('tipoGeo').value)];
+  $('campiGeo').innerHTML=g.campi.map(c=>'<label>'+esc(c.l)+'</label><input id="geo_'+c.id+'" value="'+esc(c.v||'')+'">').join('');
+}
+$('tipoGeo').addEventListener('change',costruisciCampiGeo);
+$('btnGeo').addEventListener('click',()=>{
+  const g=GEO[parseInt($('tipoGeo').value)]; const out=$('outGeo');
+  try{
+    const d={}; g.campi.forEach(c=>d[c.id]=$('geo_'+c.id).value);
+    const r=g.run(d);
+    out.innerHTML='<div style="margin:10px 0">'+g.fig()+'</div>';
+    mostraSvolgimento(out,g.nome,r);
+    out.insertAdjacentHTML('afterbegin','<div style="margin:10px 0">'+g.fig()+'</div>');
+    registra('geometria',g.nome);
+  }catch(e){ out.innerHTML='<div class="errore">⚠️ '+esc(e.message)+'</div>'; }
+});
+</script>
+
+<script>
+/* ================= SFIDA E SALTO DI LIVELLO ================= */
+const LIVELLI=['🎒 Elementari','📐 Medie','🎓 Superiori base','🚀 Superiori avanzato','🏅 Olimpico'];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+function genEsercizio(liv){
+  if(liv===0){ const tipo=rnd(0,3);
+    if(tipo===0){ const a=rnd(12,48),b=rnd(3,9); return{testo:'Quanto fa '+a+' × '+b+'? (Trucco: scomponi '+a+' in decine e unità)',risposta:a*b,steps:[{m:a+' × '+b+' = ('+Math.floor(a/10)*10+' + '+(a%10)+') × '+b,w:'Proprietà distributiva: la moltiplicazione si «distribuisce» sulla somma.'},{m:'= '+Math.floor(a/10)*10*b+' + '+(a%10)*b+' = '+(a*b),w:'Sommiamo i due prodotti parziali.'}],indizi:INDIZI.generico} }
+    if(tipo===0+1){ const d=rnd(2,9),q=rnd(11,25),r=rnd(1,d-1); const n=d*q+r; return{testo:'Un nastro di '+n+' cm viene tagliato in pezzi da '+d+' cm. Quanti pezzi interi ottieni e quanto nastro avanza? (Scrivi: pezzi, resto — es. 7, 3)',rispostaTesto:q+', '+r,steps:[{m:n+' : '+d+' = '+q+' con resto '+r,w:'Divisione euclidea: '+n+' = '+d+'·'+q+' + '+r+'.'}],indizi:INDIZI.generico} }
+    if(tipo===2){ const den=rnd(3,9),n1=rnd(1,den-1),n2=rnd(1,den-n1); return{testo:'Calcola '+n1+'/'+den+' + '+n2+'/'+den,rispFraz:new Frac(n1+n2,den),steps:[{m:'= ('+n1+' + '+n2+')/'+den+' = '+(n1+n2)+'/'+den,w:'Con lo stesso denominatore si sommano solo i numeratori: le «fette» sono della stessa grandezza.'}],indizi:INDIZI.generico} }
+    const base=rnd(4,15),h=rnd(3,12); return{testo:'Un rettangolo ha base '+base+' cm e altezza '+h+' cm. Quanto valgono perimetro e area? (Scrivi: perimetro, area)',rispostaTesto:(2*(base+h))+', '+(base*h),steps:[{m:'Perimetro = 2·('+base+' + '+h+') = '+(2*(base+h))+' cm',w:'Giro completo intorno alla figura.'},{m:'Area = '+base+' · '+h+' = '+(base*h)+' cm²',w:'Quanti quadratini da 1 cm² ci stanno dentro?'}],indizi:INDIZI.generico};
+  }
+  if(liv===1){ const tipo=rnd(0,3);
+    if(tipo===0){ const x=rnd(2,12),a=rnd(2,6),b=rnd(1,15); return{testo:'Risolvi: '+a+'x + '+b+' = '+(a*x+b),risposta:x,steps:risolviEq1(new Poly([new Frac(b),new Frac(a)])).steps,indizi:INDIZI.eq1} }
+    if(tipo===1){ const terne=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]; const t=pick(terne),k=rnd(1,3); return{testo:'In un triangolo rettangolo i cateti misurano '+(t[0]*k)+' e '+(t[1]*k)+'. Quanto misura l\'ipotenusa?',risposta:t[2]*k,steps:[{m:'c = √(('+(t[0]*k)+')² + ('+(t[1]*k)+')²) = √'+((t[0]*k)**2+(t[1]*k)**2)+' = '+(t[2]*k),w:'È la terna '+t.join('-')+' moltiplicata per '+k+': le terne pitagoriche si riconoscono!'}],indizi:INDIZI.generico} }
+    if(tipo===2){ const p=pick([10,20,25,40,50,60,75]),n=rnd(20,240); return{testo:'Calcola il '+p+'% di '+n,risposta:n*p/100,steps:[{m:n+' · '+p+'/100 = '+(n*p/100),w:'Percentuale = frazione con denominatore 100.'}],indizi:INDIZI.generico} }
+    const base=rnd(2,9); return{testo:'Quanto vale (x+'+base+')(x−'+base+') per x = 10? (Prima semplifica!)',risposta:100-base*base,steps:[{m:'(x+a)(x−a) = x² − a² → 100 − '+base*base+' = '+(100-base*base),w:'Prodotto notevole: somma per differenza = differenza dei quadrati.'}],indizi:INDIZI.generico};
+  }
+  if(liv===2){ const tipo=rnd(0,3);
+    if(tipo===0){ const r1=rnd(-6,6),r2=rnd(-6,6); const P=new Poly([new Frac(r1*r2),new Frac(-(r1+r2)),F1]); const sol=risolviEq2(P,'formula'); return{testo:'Risolvi: '+P.toString()+' = 0 (scrivi le due radici separate da virgola, dalla più piccola)',rispostaTesto:[Math.min(r1,r2),Math.max(r1,r2)].join(', '),steps:sol.steps,indizi:INDIZI.eq2} }
+    if(tipo===1){ const P=polyDaStringa('(x-'+rnd(2,5)+')(x+'+rnd(1,4)+')'); const sc=scomponi(P); return{testo:'Scomponi in fattori: '+P.toString()+' (scrivi come (x-a)(x+b) senza spazi)',rispostaTestoLibera:v=>{ try{ const q=parseExpr(v.replace(/\)\(/g,')*(')); const pp=astToPoly(q); return pp&&pp.sub(P).isZero() }catch(e){return false} },steps:sc.steps,indizi:INDIZI.scomposizione,soluzioneTesto:sc.forma} }
+    if(tipo===2){ const x=rnd(1,8),y=rnd(1,8),a1=rnd(1,4),b1=rnd(1,4),a2=rnd(1,4),b2=-rnd(1,3); const e1={a:new Frac(a1),b:new Frac(b1),c:new Frac(a1*x+b1*y)},e2={a:new Frac(a2),b:new Frac(b2),c:new Frac(a2*x+b2*y)}; return{testo:'Sistema: { '+fmtEqXY(e1)+' ; '+fmtEqXY(e2)+' } (scrivi: x, y)',rispostaTesto:x+', '+y,steps:risolviSistema(e1,e2).steps,indizi:INDIZI.sistema} }
+    const a=rnd(2,5),x0=rnd(1,9); return{testo:'Risolvi la disequazione: '+a+'x − '+a*x0+' > 0 (scrivi come: x > n)',rispostaTesto:'x > '+x0,steps:risolviDiseq(new Poly([new Frac(-a*x0),new Frac(a)]),'>').steps,indizi:INDIZI.diseq};
+  }
+  if(liv===3){ const tipo=rnd(0,3);
+    if(tipo===0){ const P=new Poly([new Frac(rnd(-6,6)),new Frac(rnd(-4,4)),new Frac(rnd(1,3)),new Frac(rnd(1,2))]); const x0=rnd(-2,2); return{testo:'Data f(x) = '+P.toString()+', calcola f′('+x0+')',risposta:P.deriv().eval(x0),steps:[{m:'f′(x) = '+P.deriv().toString(),w:'Deriviamo termine a termine.'},{m:'f′('+x0+') = '+P.deriv().eval(x0),w:'Sostituiamo il punto.'}],indizi:INDIZI.derivata} }
+    if(tipo===1){ const a=rnd(1,4),b=rnd(0,3); const P=new Poly([new Frac(0),new Frac(b),new Frac(a)]); const I=P.integr(); const val=I.eval(2)-I.eval(0); return{testo:'Calcola ∫₀² ('+P.toString()+') dx',risposta:val,steps:[{m:'Primitiva: '+I.toString(),w:'Integriamo termine a termine.'},{m:'F(2) − F(0) = '+val,w:'Teorema fondamentale del calcolo: l\'integrale definito è la differenza delle primitive agli estremi.'}],indizi:INDIZI.integrale} }
+    if(tipo===2){ const x0=rnd(1,4); return{testo:'Calcola lim per x→'+x0+' di (x² − '+(x0*x0)+')/(x − '+x0+')',risposta:2*x0,steps:risolviLimite('(x^2-'+(x0*x0)+')/(x-'+x0+')',String(x0)).steps,indizi:INDIZI.limite} }
+    const n=Math.pow(2,rnd(3,6)); return{testo:'Se log₂(x) = '+Math.log2(n)+', quanto vale x?',risposta:n,steps:[{m:'x = 2^'+Math.log2(n)+' = '+n,w:'Il logaritmo è l\'esponente: log₂(x) = k significa x = 2ᵏ.'}],indizi:INDIZI.generico};
+  }
+  /* Olimpico */
+  const pool=[
+    ()=>{ const n=pick([50,100,200]); return{testo:'🏅 (Gauss, 7 anni) Calcola la somma 1 + 2 + 3 + … + '+n,risposta:n*(n+1)/2,steps:[{m:'Accoppia primo e ultimo: 1+'+n+' = '+(n+1)+', 2+'+(n-1)+' = '+(n+1)+'… ci sono '+n/2+' coppie.',w:'Il trucco di Gauss bambino: le coppie estreme danno sempre la stessa somma.'},{m:'Totale = '+n/2+' · '+(n+1)+' = '+(n*(n+1)/2),w:'Formula generale: n(n+1)/2.'}],indizi:INDIZI.generico} },
+    ()=>{ const n=rnd(6,15); return{testo:'🏅 Somma i primi '+n+' numeri dispari: 1 + 3 + 5 + … + '+(2*n-1)+'. (Cerca la regolarità!)',risposta:n*n,steps:[{m:'1 = 1, 1+3 = 4, 1+3+5 = 9, 1+3+5+7 = 16… sono quadrati perfetti!',w:'Ogni numero dispari aggiunge un «bordo» a L al quadrato precedente: la somma dei primi n dispari è n².'},{m:'Risposta: '+n+'² = '+(n*n),w:'Un disegno lo dimostra meglio di mille conti.'}],indizi:INDIZI.generico} },
+    ()=>{ const persone=rnd(5,9); return{testo:'🏅 A una festa ci sono '+persone+' persone e ognuna stringe la mano a tutte le altre una sola volta. Quante strette di mano in totale?',risposta:persone*(persone-1)/2,steps:[{m:'Ogni persona stringe '+(persone-1)+' mani: '+persone+'·'+(persone-1)+' = '+(persone*(persone-1))+'. Ma così ogni stretta è contata due volte!',w:'Contare due volte e dividere per 2 è una strategia classica della combinatoria.'},{m:'Totale = '+(persone*(persone-1)/2),w:'È lo stesso schema delle coppie di Gauss.'}],indizi:INDIZI.generico} },
+    ()=>{ const a=rnd(11,29); return{testo:'🏅 Trova il numero x sapendo che x, aumentato del suo terzo, dà '+(4*a)+'.',risposta:3*a,steps:[{m:'x + x/3 = (4/3)x = '+(4*a),w:'Sommiamo le frazioni di x: x è 3/3 di sé, più 1/3 fa 4/3.'},{m:'x = '+(4*a)+' · 3/4 = '+(3*a),w:'Moltiplichiamo per l\'inverso di 4/3.'}],indizi:INDIZI.eq1} },
+    ()=>{ return{testo:'🏅 Kangourou: in una fila di 10 sedie, quante coppie di sedie ADIACENTI ci sono?',risposta:9,steps:[{m:'Le coppie sono (1,2), (2,3), …, (9,10): sono 9.',w:'Con n posti in fila, le coppie adiacenti sono n − 1: verifica coi casi piccoli, poi generalizza.'}],indizi:INDIZI.generico} }
+  ];
+  return pick(pool)();
+}
+let esercizioCorrente=null, modalitaTest=false, testCorrente=null;
+function renderLivelliSfida(){
+  $('livelliSfida').innerHTML=LIVELLI.map((l,i)=>{
+    const sbloccato=i<=DB.livelloSfida;
+    return '<button class="btn '+(sbloccato?'':'grey')+' small" data-liv="'+i+'" '+(sbloccato?'':'disabled title="Supera il test di salto per sbloccare"')+'>'+(sbloccato?'':'🔒 ')+l+'</button>';
+  }).join('')+'<p class="mut">Punti sfida: <b>'+DB.puntiSfida+'</b> · Livello raggiunto: <b>'+LIVELLI[DB.livelloSfida]+'</b>'+(DB.testSaltoFatto?' · Test di salto superato ✓':'')+'</p>';
+  document.querySelectorAll('#livelliSfida [data-liv]').forEach(b=>b.addEventListener('click',()=>{ livelloSelezionato=parseInt(b.dataset.liv); nuovoEsercizio(); }));
+}
+let livelloSelezionato=0;
+function mostraEsercizio(es,contesto){
+  esercizioCorrente=es;
+  $('outSfida').innerHTML='<div class="card" style="margin:10px 0"><h3>'+esc(contesto)+'</h3><p style="font-size:1.05rem">'+esc(es.testo)+'</p>'+
+    '<input id="rispSfida" placeholder="La tua risposta"><div style="margin-top:6px"><button class="btn" id="btnControllaSfida">✓ Controlla</button> '+
+    '<button class="btn gold" id="btnIndizioSfida">🤔 Indizio socratico</button></div><div id="esitoSfida"></div></div>';
+  let ind=0;
+  $('btnIndizioSfida').addEventListener('click',()=>{ const set=es.indizi||INDIZI.generico; const i=Math.min(ind,set.length-1); ind++;
+    $('esitoSfida').innerHTML='<div class="avviso">🤔 <b>Indizio '+(i+1)+':</b> '+esc(set[i])+'</div>'; });
+  $('btnControllaSfida').addEventListener('click',()=>{
+    const v=$('rispSfida').value.trim().replace(/\s+/g,' ');
+    let ok=false;
+    if(es.rispostaTestoLibera)ok=es.rispostaTestoLibera(v);
+    else if(es.rispFraz){ try{ const f=v.includes('/')?fracDaStringa(v.replace(' ','')):fracDaNumero(parseFloat(v.replace(',','.'))); ok=f.eq(es.rispFraz) }catch(e){ ok=Math.abs(parseFloat(v.replace(',','.'))-es.rispFraz.val())<0.02 } }
+    else if(es.rispostaTesto)ok=v.replace(/,/g,',')===es.rispostaTesto||v===es.rispostaTesto;
+    else if(typeof es.risposta==='number')ok=Math.abs(parseFloat(v.replace(',','.'))-es.risposta)<0.02;
+    if(modalitaTest){ avanzaTest(ok,es); return }
+    if(ok){ DB.puntiSfida+=10; salvaDB(); $('esitoSfida').innerHTML='<div class="risultato">🎉 Esatto! +10 punti</div>'+passiHTML(es.steps); }
+    else $('esitoSfida').innerHTML='<div class="errore">Non ancora. Rileggi l\'indizio e riprova: sbagliare qui è l\'allenamento. 💪</div>'+(es.soluzioneTesto?'<p class="mut">Forma attesa: '+esc(es.soluzioneTesto)+'</p>':'');
+    if(ok)renderLivelliSfida();
+  });
+}
+function nuovoEsercizio(){ modalitaTest=false; mostraEsercizio(genEsercizio(livelloSelezionato),'Esercizio — '+LIVELLI[livelloSelezionato]); }
+$('btnEsercizio').addEventListener('click',nuovoEsercizio);
+$('btnTestSalto').addEventListener('click',()=>{
+  modalitaTest=true; testCorrente={idx:0,giustePerLivello:[0,0,0,0,0],domande:[]};
+  for(let liv=0;liv<5;liv++){ testCorrente.domande.push(genEsercizio(liv)); testCorrente.domande.push(genEsercizio(liv)); }
+  mostraDomandaTest();
+});
+function mostraDomandaTest(){
+  const t=testCorrente; if(t.idx>=t.domande.length){ fineTest(); return }
+  const liv=Math.floor(t.idx/2);
+  mostraEsercizio(t.domande[t.idx],'🚀 Test di salto — domanda '+(t.idx+1)+' di 10 · livello '+LIVELLI[liv]);
+  const b=$('btnControllaSfida'); if(b)b.textContent='✓ Rispondi e vai avanti';
+}
+function avanzaTest(ok,es){
+  const t=testCorrente; const liv=Math.floor(t.idx/2);
+  if(ok)t.giustePerLivello[liv]++;
+  $('esitoSfida').innerHTML=(ok?'<div class="risultato">🎉 Esatto!</div>':'<div class="errore">Risposta non corretta: ecco come si ragionava.</div>')+passiHTML(es.steps)+'<button class="btn" id="btnProssimaTest" style="margin-top:6px">Avanti ➜</button>';
+  $('btnProssimaTest').addEventListener('click',()=>{ t.idx++; mostraDomandaTest(); });
+}
+function fineTest(){
+  const t=testCorrente; let sbloccato=0;
+  for(let liv=0;liv<5;liv++){ if(t.giustePerLivello[liv]>=1)sbloccato=liv; else break }
+  /* livello sbloccato = il più alto con almeno 1 giusta su 2, in sequenza dai più facili; il successivo si sblocca col prossimo test */
+  const nuovo=Math.min(4,sbloccato);
+  if(nuovo>DB.livelloSfida)DB.livelloSfida=nuovo;
+  DB.testSaltoFatto=true; DB.puntiSfida+=t.giustePerLivello.reduce((a,b)=>a+b,0)*5; salvaDB();
+  modalitaTest=false;
+  $('outSfida').innerHTML='<div class="risultato">🚀 Test completato! Risposte giuste per livello: '+t.giustePerLivello.join(' · ')+'.<br>Ora puoi allenarti fino al livello <b>'+LIVELLI[DB.livelloSfida]+'</b>. I livelli superiori si sbloccano rifacendo il test e rispondendo bene ai livelli precedenti: niente salti nel vuoto, solo salti meritati. 🏅</div>';
+  renderLivelliSfida();
+}
+const CONNESSIONI=[
+ ['🔐 Crittografia','I numeri primi enormi proteggono i tuoi messaggi: moltiplicare due primi è facile, scomporre il prodotto è quasi impossibile. È il cuore di RSA, la serratura di internet.'],
+ ['🚀 Fisica','La derivata è la velocità istantanea: i razzi, i videogiochi e le previsioni del tempo parlano la lingua del calcolo infinitesimale.'],
+ ['💻 Informatica','I logaritmi misurano l\'efficienza degli algoritmi: cercare un nome in un miliardo di contatti richiede ~30 confronti, non un miliardo, grazie alla ricerca binaria.'],
+ ['📈 Economia','L\'interesse composto è una funzione esponenziale: è per questo che i debiti «esplodono» e i risparmi pazienti crescono.'],
+ ['🎵 Musica','Le note sono rapporti di frequenze: l\'ottava è un raddoppio (2:1), la quinta è 3:2. Pitagora lo scoprì tendendo le corde di una lira.'],
+ ['🛰️ GPS','La tua posizione nasce dall\'intersezione di sfere dai satelliti: geometria pura, a 20.000 km di altezza.']
+];
+function renderConnessioni(){ $('connessioni').innerHTML=CONNESSIONI.map(c=>'<p><b>'+c[0]+'</b> — '+c[1]+'</p>').join('') }
+
+/* ================= TROVA L'ERRORE ================= */
+const ERRORI=[
+ {t:'Il quadrato di un binomio «semplice»',steps:['(a + b)² = a² + b²','Con a = 3 e b = 2: (3 + 2)² = 9 + 4 = 13','Quindi (a+b)² = a² + b² sempre'],err:0,spiega:'L\'errore è al primo passaggio: manca il doppio prodotto! (a+b)² = a² + 2ab + b². Con a=3, b=2: (5)² = 25, non 13. Il passaggio 2 è «coerente» ma parte da una regola inventata: ecco perché controllare il primo passo è decisivo.'},
+ {t:'La radice «si distribuisce»?',steps:['√(9 + 16) = √9 + √16','√9 + √16 = 3 + 4 = 7','Quindi √(9+16) = 7'],err:0,spiega:'La radice NON si distribuisce sulla somma: √(9+16) = √25 = 5, non 7! La radice si può spezzare solo su prodotti e quozienti: √(a·b) = √a·√b.'},
+ {t:'Semplificare una frazione',steps:['(2x + 6) / 2','Divido solo il primo termine: = x + 6','Risultato: x + 6'],err:1,spiega:'Dividere per 2 significa dividere TUTTA la somma: (2x+6)/2 = x + 3. Dividere un solo termine è come tagliare una torta e pagarne metà: non torna.'},
+ {t:'Isolare la x',steps:['2x = 10','x = 10 − 2','x = 8'],err:1,spiega:'2x significa 2 · x: per isolare x si DIVIDE per 2, non si sottrae. x = 10/2 = 5. Verifica: 2·8 = 16 ≠ 10, mentre 2·5 = 10 ✓.'},
+ {t:'Il segno davanti alla parentesi',steps:['5 − (x − 3)','Tolte le parentesi: 5 − x − 3','Risultato: 2 − x'],err:1,spiega:'Il meno davanti alla parentesi cambia TUTTI i segni dentro: −(x − 3) = −x + 3. Risultato corretto: 5 − x + 3 = 8 − x.'},
+ {t:'Equazione con il quadrato',steps:['x² = 9','Estraggo la radice: x = 3','Soluzione unica: x = 3'],err:1,spiega:'Manca la seconda soluzione: anche (−3)² = 9! Da x² = 9 segue x = ±3. Dimenticare il ± è uno degli errori più costosi in matematica.'},
+ {t:'Disequazione con coefficiente negativo',steps:['−2x > 6','Divido per −2: x > −3','Soluzione: x > −3'],err:1,spiega:'Dividendo (o moltiplicando) una disequazione per un numero negativo, il verso si INVERTE: x < −3. Controllo: x = −4 → −2·(−4) = 8 > 6 ✓; x = 0 darebbe 0 > 6 ✗.'},
+ {t:'Somma di frazioni',steps:['1/2 + 1/3','Sommo numeratori e denominatori: (1+1)/(2+3)','Risultato: 2/5'],err:1,spiega:'Le frazioni si sommano solo a denominatore comune: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Prova col disegno: mezza torta più un terzo di torta è molto più di 2/5 di torta!'},
+ {t:'Potenza di potenza',steps:['(2³)²','Moltiplico gli esponenti? No: li sommo: 3 + 2 = 5','Risultato: 2⁵ = 32'],err:1,spiega:'Nella potenza di potenza gli esponenti si MOLTIPLICANO: (2³)² = 2⁶ = 64. Infatti (2³)² = 8² = 64. Si sommano gli esponenti nel prodotto di potenze con la stessa base: 2³ · 2² = 2⁵.'}
+];
+function costruisciErrori(){
+  $('selErrore').innerHTML=ERRORI.map((e,i)=>'<option value="'+i+'">'+esc(e.t)+'</option>').join('');
+  mostraErrore();
+}
+function mostraErrore(){
+  const e=ERRORI[parseInt($('selErrore').value)];
+  $('outErrore').innerHTML='<div class="steps">'+e.steps.map((s,i)=>'<div class="step errstep" data-i="'+i+'"><div class="n"></div><div><span class="math">'+esc(s)+'</span></div></div>').join('')+'</div><div id="esitoErrore"></div>';
+  document.querySelectorAll('.errstep').forEach(el=>el.addEventListener('click',()=>{
+    const i=parseInt(el.dataset.i);
+    document.querySelectorAll('.errstep').forEach(x=>x.classList.remove('scelto')); el.classList.add('scelto');
+    if(i===e.err){ el.classList.add('giusto'); DB.erroriTrovati++; salvaDB();
+      $('esitoErrore').innerHTML='<div class="risultato">🎯 Trovato! <b>Perché è sbagliato:</b> '+esc(e.spiega)+'</div>'; }
+    else $('esitoErrore').innerHTML='<div class="errore">Quel passaggio è corretto: l\'errore è altrove. Rileggi con calma, un passo alla volta. 🔎</div>';
+  }));
+}
+$('selErrore').addEventListener('change',mostraErrore);
+</script>
+
+<script>
+/* ================= DIMOSTRAZIONI GUIDATE ================= */
+const DIMOSTRAZIONI=[
+ {t:'La somma degli angoli di un triangolo è 180°',intro:'Disegna una retta parallela alla base passante per il vertice superiore: gli angoli «viaggiano» e si affiancano fino a formare un angolo piatto.',passi:[
+   {testo:'Traccio per il vertice A la retta parallela alla base BC. Gli angoli alla base B e C «ritagliati» dalle trasversali AB e AC sono…',opzioni:['uguali agli angoli che si formano in A, perché alterni interni','sempre retti','la metà degli angoli in A'],giusta:0,perche:'Le rette parallele tagliate da una trasversale formano angoli alterni interni uguali: è il V postulato di Euclide al lavoro.'},
+   {testo:'In A, i tre angoli affiancati (quello del triangolo e i due «trasportati») formano…',opzioni:['un angolo giro','un angolo piatto, cioè 180°','un angolo retto'],giusta:1,perche:'Stanno su una retta: la loro somma è un angolo piatto.'},
+   {testo:'Quindi la somma degli angoli interni del triangolo è…',opzioni:['dipende dal triangolo','sempre 180°','sempre 360°'],giusta:1,perche:'È la somma dei tre angoli affiancati in A, che abbiamo appena visto fare 180°. Vale per OGNI triangolo: ecco la dimostrazione. ∎'}]},
+ {t:'(a + b)² = a² + 2ab + b²',intro:'Un quadrato di lato a+b, diviso in pezzi: l\'algebra diventa geometria.',passi:[
+   {testo:'Divido il quadrato di lato (a+b) con una riga a distanza a e una colonna a distanza a. Ottengo…',opzioni:['due quadrati e due rettangoli','quattro quadrati uguali','tre rettangoli'],giusta:0,perche:'I pezzi sono: quadrato a², quadrato b² e due rettangoli a×b.'},
+   {testo:'L\'area totale calcolata pezzo per pezzo è…',opzioni:['a² + b²','a² + 2ab + b²','(ab)²'],giusta:1,perche:'a² + ab + ab + b² = a² + 2ab + b²: il doppio prodotto sono i due rettangoli.'},
+   {testo:'Ma l\'area totale è anche (a+b)². Quindi…',opzioni:['le due scritture sono uguali: (a+b)² = a² + 2ab + b²','dipende dai valori di a e b','è solo un\'approssimazione'],giusta:0,perche:'Due modi di contare la stessa area devono dare lo stesso risultato: è così che nasce la formula. ∎'}]},
+ {t:'Il teorema di Pitagora (via algebrica)',intro:'Quattro triangoli rettangoli uguali (cateti a, b; ipotenusa c) dentro un quadrato di lato a+b.',passi:[
+   {testo:'L\'area del quadrato grande, di lato (a+b), è…',opzioni:['(a+b)²','ab','a² · b²'],giusta:0,perche:'Area = lato per lato.'},
+   {testo:'Lo stesso quadrato è fatto da 4 triangoli rettangoli e da un quadrato centrale di lato c. La sua area è quindi…',opzioni:['4·(ab/2) + c² = 2ab + c²','4ab + c','c² sola'],giusta:0,perche:'Ogni triangolo ha area ab/2; quattro fanno 2ab. Il quadrato centrale ha lato l\'ipotenusa c.'},
+   {testo:'Uguaglio le due espressioni: (a+b)² = 2ab + c², cioè a² + 2ab + b² = 2ab + c². Semplificando 2ab da entrambe le parti resta…',opzioni:['a² + b² = c²','a + b = c','ab = c²'],giusta:0,perche:'Ecco Pitagora: a² + b² = c², dimostrato per ogni triangolo rettangolo. ∎'}]},
+ {t:'√2 è irrazionale (per assurdo)',intro:'La dimostrazione che sconvolse i pitagorici: supponiamo il contrario e arriviamo a una contraddizione.',passi:[
+   {testo:'Supponiamo per assurdo che √2 = p/q con p e q interi e la frazione già ridotta ai minimi termini. Allora p² = …',opzioni:['2q², quindi p² è pari e anche p è pari','q²','p·q'],giusta:0,perche:'Elevando al quadrato: p² = 2q². Un quadrato pari viene solo da una base pari: p è pari.'},
+   {testo:'Se p è pari, p = 2k. Sostituendo: 4k² = 2q², cioè q² = 2k². Quindi anche q è…',opzioni:['dispari','pari','uguale a p'],giusta:1,perche:'Stesso ragionamento: q² è pari, dunque q è pari.'},
+   {testo:'Ma p e q erano entrambi pari: la frazione p/q NON era ridotta ai minimi termini. Contraddizione! Quindi…',opzioni:['√2 si può scrivere con decimali lunghi','√2 non è una frazione: è irrazionale','abbiamo sbagliato i conti'],giusta:1,perche:'L\'assurdo crolla: nessuna frazione può essere uguale a √2. ∎ (Si dice che i pitagorici tennero il segreto… invano.)'}]},
+ {t:'I numeri primi sono infiniti (Euclide)',intro:'La dimostrazione di Euclide, 2300 anni e non li dimostra.',passi:[
+   {testo:'Supponiamo che i primi siano finiti: p₁, p₂, …, pₙ. Costruisco N = (p₁·p₂·…·pₙ) + 1. Dividendo N per uno qualunque dei primi pᵢ, il resto è…',opzioni:['0','1','pᵢ'],giusta:1,perche:'N è «uno in più» di un multiplo di ogni pᵢ: la divisione lascia sempre resto 1.'},
+   {testo:'N è maggiore di 1, quindi ha almeno un divisore primo. Quel divisore può essere uno dei pᵢ della lista?',opzioni:['sì, per forza','no: dividendo N lascerebbe resto 1, ma un divisore deve lasciare resto 0','solo se N è pari'],giusta:1,perche:'Un divisore primo di N non sta nella lista: è un primo NUOVO.'},
+   {testo:'Quindi, qualunque lista finita di primi io scriva…',opzioni:['è completa se è lunga','ne esiste sempre uno fuori: i primi sono infiniti','i primi finiscono con numeri enormi'],giusta:1,perche:'La costruzione produce sempre un primo nuovo: la lista non può mai chiudersi. ∎'}]}
+];
+let dimStato={idx:0,passo:0};
+function costruisciDim(){
+  $('selDim').innerHTML=DIMOSTRAZIONI.map((d,i)=>'<option value="'+i+'">'+esc(d.t)+'</option>').join('');
+  avviaDim();
+}
+function avviaDim(){
+  dimStato={idx:parseInt($('selDim').value),passo:0};
+  renderDim();
+}
+function renderDim(){
+  const d=DIMOSTRAZIONI[dimStato.idx], out=$('outDim');
+  let html='<p class="mut">'+esc(d.intro)+'</p>';
+  for(let i=0;i<dimStato.passo;i++){ const p=d.passi[i]; html+='<div class="step"><div class="n"></div><div><span class="math">'+esc(p.testo)+'</span> <b>'+esc(p.opzioni[p.giusta])+'</b><span class="why">💡 '+esc(p.perche)+'</span></div></div>'; }
+  if(dimStato.passo>=d.passi.length){ html+='<div class="risultato">🏅 Dimostrazione completata: <b>'+esc(d.t)+'</b> ∎<br><button class="btn small" onclick="avviaDim()">↻ Ricomincia</button></div>'; out.innerHTML=html; return }
+  const p=d.passi[dimStato.passo];
+  html+='<div class="step"><div class="n"></div><div><span class="math">'+esc(p.testo)+'</span></div></div>';
+  html+=p.opzioni.map((o,i)=>'<button class="btn grey quizopt" data-op="'+i+'">'+esc(o)+'</button>').join('');
+  html+='<div id="esitoDim"></div>';
+  out.innerHTML=html;
+  out.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{
+    if(parseInt(b.dataset.op)===p.giusta){ dimStato.passo++; if(dimStato.passo>=d.passi.length){ DB.dimCompletate++; salvaDB(); } renderDim(); }
+    else $('esitoDim').innerHTML='<div class="errore">Non è il tassello giusto: ragiona sul perché, non a caso. La dimostrazione è una catena: ogni anello deve reggere. 🔗</div>';
+  }));
+}
+$('selDim').addEventListener('change',avviaDim);
+
+/* ================= PROBLEM POSING ================= */
+function valutaCrea(mostra){
+  const expr=$('crExpr').value.trim(); const k=parseFloat($('crK').value);
+  $('crKVal').textContent=k;
+  const out=$('outCrea'); if(!expr){ if(mostra)out.innerHTML=''; return }
+  try{
+    if(expr.includes('=')){
+      const rel=splitRel(expr); const P=polyDaStringa(rel.lhs).sub(polyDaStringa(rel.rhs));
+      let res;
+      if(P.deg()===1)res=risolviEq1(P); else if(P.deg()===2)res=risolviEq2(P,'formula'); else throw new Error('Il laboratorio risolve equazioni fino al 2° grado');
+      if(mostra){ mostraSvolgimento(out,'Il tuo problema',res); registra('crea','Equazione personale'); }
+      return res;
+    }
+    const ast=parseExpr(expr); const P=astToPoly(ast);
+    if(P&&!expr.includes('k')){
+      const steps=[{m:expr,w:'La tua espressione, sviluppata e ordinata.'},{m:'= '+P.toString(),w:'Forma normale: confrontala con quella che avevi in mente!'}];
+      if(mostra){ mostraSvolgimento(out,'La tua espressione',{steps,soluzione:P.toString()}); registra('crea','Espressione personale'); }
+      return{steps,soluzione:P.toString()};
+    }
+    const punti=[-2,-1,0,1,2,3].map(x=>({x,y:evalAst(ast,x,{k})}));
+    const steps=[{m:expr+'   con k = '+k,w:'Valutiamo la tua espressione con il parametro scelto: muovi lo slider e osserva come cambiano i valori.'}];
+    const sol='Valori: '+punti.map(p=>'f('+p.x+') = '+(isFinite(p.y)?fmtN(p.y):'n.d.')).join(' · ');
+    if(mostra){ mostraSvolgimento(out,'La tua espressione coi parametri',{steps,soluzione:sol}); registra('crea','Espressione con parametro'); }
+    return{steps,soluzione:sol};
+  }catch(e){ if(mostra)out.innerHTML='<div class="errore">⚠️ '+esc(e.message)+'</div>'; return null }
+}
+$('btnCrRisolvi').addEventListener('click',()=>valutaCrea(true));
+$('crK').addEventListener('input',()=>valutaCrea(true));
+$('btnCrSalva').addEventListener('click',()=>{
+  const titolo=$('crTitolo').value.trim()||'Problema senza titolo';
+  if(!$('crExpr').value.trim()){ alert('Scrivi prima un\'espressione o un\'equazione'); return }
+  DB.archivio.unshift({titolo,testo:$('crTesto').value.trim(),expr:$('crExpr').value.trim(),data:new Date().toLocaleDateString('it-IT')});
+  salvaDB(); renderArchivio();
+  $('outCrea').innerHTML='<div class="risultato">💾 Salvato nel tuo archivio: «'+esc(titolo)+'»</div>';
+});
+function renderArchivio(){
+  const el=$('archivioList');
+  if(!DB.archivio.length){ el.innerHTML='<p class="mut">Nessun problema salvato: il primo lo inventi tu. 💡</p>'; return }
+  el.innerHTML=DB.archivio.map((a,i)=>'<div class="step"><div class="n"></div><div><b>'+esc(a.titolo)+'</b> <span class="mut">('+esc(a.data)+')</span><br><span class="math">'+esc(a.expr)+'</span>'+(a.testo?'<br><span class="mut">'+esc(a.testo)+'</span>':'')+'<br><button class="btn small" data-carica="'+i+'">▶ Carica e risolvi</button> <button class="btn red small" data-canc="'+i+'">🗑 Elimina</button></div></div>').join('');
+  el.querySelectorAll('[data-carica]').forEach(b=>b.addEventListener('click',()=>{ const a=DB.archivio[parseInt(b.dataset.carica)]; $('crTitolo').value=a.titolo; $('crTesto').value=a.testo; $('crExpr').value=a.expr; valutaCrea(true); }));
+  el.querySelectorAll('[data-canc]').forEach(b=>b.addEventListener('click',()=>{ DB.archivio.splice(parseInt(b.dataset.canc),1); salvaDB(); renderArchivio(); }));
+}
+
+/* ================= PROGRESSI ================= */
+function renderProgressi(){
+  const liv=LIVELLI[DB.livelloSfida];
+  $('outProg').innerHTML='<table>'+
+    '<tr><th>Voce</th><th>Valore</th></tr>'+
+    '<tr><td>🧮 Svolgimenti completati</td><td><b>'+DB.svolti+'</b></td></tr>'+
+    '<tr><td>🏆 Punti sfida</td><td><b>'+DB.puntiSfida+'</b></td></tr>'+
+    '<tr><td>🚀 Livello sfida raggiunto</td><td><b>'+liv+'</b></td></tr>'+
+    '<tr><td>🔍 Errori scovati (almeno una volta)</td><td><b>'+DB.erroriTrovati+'</b></td></tr>'+
+    '<tr><td>📜 Dimostrazioni completate</td><td><b>'+DB.dimCompletate+'</b></td></tr>'+
+    '<tr><td>💡 Problemi nel mio archivio</td><td><b>'+DB.archivio.length+'</b></td></tr></table>'+
+    (DB.registro.length?'<h3>Ultime attività</h3>'+DB.registro.slice(0,10).map(r=>'<p class="mut">· '+esc(r.data)+' — '+esc(r.tipo)+': '+esc(r.desc)+'</p>').join(''):'<p class="mut">Nessuna attività registrata: comincia dal Laboratorio!</p>');
+}
+$('btnEsporta').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='risolvi-algebra-geometria-progressi.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+$('btnImporta').addEventListener('click',()=>$('fileImporta').click());
+$('fileImporta').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const rd=new FileReader(); rd.onload=()=>{ try{ const d=JSON.parse(rd.result); DB=Object.assign(DB,d); salvaDB(); applicaFascia(); renderLivelliSfida(); renderArchivio(); renderProgressi(); alert('Dati importati ✓'); }catch(err){ alert('File non valido') } };
+  rd.readAsText(f);
+});
+$('btnAzzera').addEventListener('click',()=>{ if(confirm('Azzero progressi e archivio su questo dispositivo?')){ localStorage.removeItem(CHIAVE); location.reload(); } });
+
+/* ================= INIT ================= */
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+applicaFascia();
+costruisciCampiLab();
+costruisciGeo();
+disegnaBlocchi();
+renderLivelliSfida();
+renderConnessioni();
+costruisciErrori();
+costruisciDim();
+renderArchivio();
+disegnaGrafico();
+disegnaParRet();
+</script>
+</body>
+</html>
